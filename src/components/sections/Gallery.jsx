@@ -1,24 +1,11 @@
 import gsap from 'gsap'
 import { useGsapContext } from '../../lib/useGsap'
-import { audience } from '../../data/content'
-
-// One photograph per audience — reused from the site's own facility/program
-// photography rather than a uniform stock set.
-const IMAGES = [
-  { src: '/images/work-coworking.webp', alt: 'A modern coworking floor of desks and monitors' },
-  { src: '/images/work-offices.jpg', alt: 'Private offices behind glass partitions' },
-  { src: '/images/create-branding-studio.webp', alt: 'A branding and media production studio' },
-  { src: '/images/host-convention.jpg', alt: 'A full convention hall facing a presentation screen' },
-  { src: '/images/story-founders-team.jpg', alt: 'A group of founders in discussion around a table' },
-]
+import { scrollToHash } from '../../lib/smoothScroll'
+import { gallery } from '../../data/content'
 
 /**
- * SECTION 6 — Gallery, built as a stack rather than a grid: each panel is
- * `position: sticky`, so as the page scrolls, every photograph locks into
- * place and the next one slides up to cover it — a physical deck of prints
- * rather than a wall of thumbnails. Pure CSS handles the stacking; GSAP only
- * drives each panel's own caption and the very slight scale-down the
- * covered panels get as the next one lands on top.
+ * Gallery — Sticky-stacking photo showcase of RAC Tower spaces with
+ * architectural captions and a Schedule a Visit callout.
  */
 export default function Gallery() {
   const root = useGsapContext(() => {
@@ -36,7 +23,7 @@ export default function Gallery() {
         },
       )
 
-      if (i < audience.items.length - 1) {
+      if (i < gallery.items.length - 1) {
         gsap.fromTo(
           panel.querySelector('.stack-image'),
           { scale: 1 },
@@ -58,32 +45,67 @@ export default function Gallery() {
   }, [])
 
   return (
-    <section id="who" ref={root} className="relative bg-black">
-      <div className="px-5 pt-24 pb-14 sm:px-10 sm:pt-32 lg:px-16 lg:pt-40">
-        <p className="label-tag text-white/45">{audience.title}</p>
-        <p className="pretty mt-5 max-w-xl text-lg text-white/65 sm:text-xl">{audience.intro}</p>
+    <section id="gallery" ref={root} className="relative bg-black text-white">
+      <div className="px-5 pt-24 pb-12 sm:px-10 sm:pt-32 lg:px-16 lg:pt-40">
+        <p className="label-tag text-white/45">{gallery.eyebrow}</p>
+        <h2 className="text-xxl balance mt-5 max-w-3xl text-white">{gallery.title}</h2>
+        <p className="pretty mt-6 max-w-xl text-base leading-relaxed text-white/65 sm:text-lg">
+          {gallery.intro}
+        </p>
       </div>
 
-      {audience.items.map((item, i) => (
-        <div
-          key={item.term}
-          className={`stack-panel stack-panel-${i} sticky top-0 flex h-svh items-end overflow-hidden`}
-          style={{ zIndex: i + 1 }}
-        >
-          <div className="stack-image absolute inset-0 origin-top">
-            <img src={IMAGES[i].src} alt={IMAGES[i].alt} loading="lazy" className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-black via-black/40 to-black/10" />
-          </div>
+      <div>
+        {gallery.items.map((item, i) => (
+          <div
+            key={item.label}
+            className={`stack-panel stack-panel-${i} sticky top-0 flex h-svh items-end overflow-hidden bg-black`}
+          >
+            <div className="stack-image absolute inset-0 overflow-hidden" aria-hidden="true">
+              <img src={item.src} alt={item.alt} className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-linear-to-t from-black via-black/45 to-black/30" />
+            </div>
 
-          <div className="relative w-full px-5 pb-14 sm:px-10 sm:pb-20 lg:px-16">
-            <span className="stack-reveal label-tag text-white/45">
-              {String(i + 1).padStart(2, '0')} / {String(audience.items.length).padStart(2, '0')}
-            </span>
-            <p className="stack-reveal text-xxl mt-3 max-w-3xl text-white">{item.term}</p>
-            <p className="stack-reveal pretty mt-3 max-w-lg text-base text-white/65 sm:text-lg">{item.detail}</p>
+            <div className="relative z-10 w-full px-5 pb-12 sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
+              <p className="stack-reveal label-tag text-white/60">
+                {String(i + 1).padStart(2, '0')} — {item.label}
+              </p>
+              <h3 className="stack-reveal text-xxl balance mt-4 max-w-3xl text-white">
+                {item.caption}
+              </h3>
+            </div>
           </div>
+        ))}
+      </div>
+
+      <div className="relative z-10 bg-black px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/12 bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:p-8">
+          <h3 className="text-xl-display font-medium text-white">{gallery.prompt}</h3>
+          <a
+            href="#waitlist"
+            onClick={(e) => {
+              e.preventDefault()
+              scrollToHash('#waitlist')
+            }}
+            className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition-transform duration-400 hover:-translate-y-0.5"
+          >
+            {gallery.cta}
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              className="h-3.5 w-3.5 transition-transform duration-400 group-hover:translate-x-1"
+            >
+              <path
+                d="M1 8h13m0 0-4.5-4.5M14 8l-4.5 4.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
         </div>
-      ))}
+      </div>
     </section>
   )
 }

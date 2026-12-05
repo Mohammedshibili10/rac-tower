@@ -1,5 +1,6 @@
 import gsap from 'gsap'
 import { useGsapContext } from '../../lib/useGsap'
+import { scrollToHash } from '../../lib/smoothScroll'
 import { positioning } from '../../data/content'
 
 /**
@@ -10,7 +11,7 @@ import { positioning } from '../../data/content'
  * columns, and the grid itself carries the same card language used across
  * the rest of the site.
  */
-export default function Positioning() {
+export default function Positioning({ onSeeFloors }) {
   const root = useGsapContext(() => {
     gsap.fromTo(
       '.pos-card',
@@ -60,6 +61,38 @@ export default function Positioning() {
               )}
             </div>
           ))}
+        </div>
+
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/12 bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h3 className="text-xl-display font-medium text-white">{positioning.floorPrompt.question}</h3>
+            <p className="mt-1 text-sm text-white/60 sm:text-base">{positioning.floorPrompt.subtitle}</p>
+          </div>
+          <a
+            href="#floors"
+            onClick={(e) => {
+              e.preventDefault()
+              if (onSeeFloors) onSeeFloors()
+              else scrollToHash('#floors')
+            }}
+            className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition-transform duration-400 hover:-translate-y-0.5"
+          >
+            {positioning.floorPrompt.cta}
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              aria-hidden="true"
+              className="h-3.5 w-3.5 transition-transform duration-400 group-hover:translate-x-1"
+            >
+              <path
+                d="M1 8h13m0 0-4.5-4.5M14 8l-4.5 4.5"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </a>
         </div>
       </div>
     </section>

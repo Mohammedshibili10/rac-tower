@@ -50,16 +50,16 @@ export const ui = {
  * ----------------------------------------------------------------------- */
 export const contact = {
   address: 'RAC Tower, Calicut, Kerala, India',
+  fullAddress: 'RAC Tower, Calicut, Kerala 673001, India',
   phone: '+91 808 649 9444',
   phoneHref: 'tel:+918086499444',
   email: 'connect@racpartners.in',
   emailHref: 'mailto:connect@racpartners.in',
+  hours: 'Mon – Sat · 9:00 AM – 7:00 PM',
   note: 'Opening Soon',
   social: [
     { label: 'Instagram', href: 'https://www.instagram.com/rac_global/' },
     { label: 'LinkedIn', href: 'https://in.linkedin.com/company/racstartup' },
-    { label: 'Facebook', href: 'https://www.facebook.com/racverse/' },
- 
   ],
 }
 
@@ -78,21 +78,26 @@ export const seo = {
 
 export const hero = {
   headline: 'RAC Tower',
-  subHeadline: 'Premium Business Destination',
+  subHeadline: 'PREMIUM BUSINESS DESTINATION',
   heroLine: 'Where Business Takes Its Place.',
   paragraph:
-    "RAC Tower brings together workspaces, corporate facilities, events, creative studios, hospitality, wellness and recreation under one address in Calicut. It is the corporate headquarters of RAC, and it's open to businesses beyond RAC as well.",
+    "More than a corporate address, RAC Tower is a destination built around the many dimensions of business. It’s where businesses work, ideas develop and opportunities take shape. RAC Tower brings together workspaces, corporate offices, innovation facilities, event spaces, hospitality and wellness under one address in Calicut.",
+  secondaryParagraph:
+    'Serving as the corporate headquarters of RAC, it also welcomes businesses and professionals looking for a place to work, connect and grow.',
   primaryCta: 'Book a Visit',
   secondaryCta: 'Explore the Tower',
 }
 
 export const overview = {
-  title: 'A Complete Professional Destination',
+  eyebrow: 'RAC Tower',
+  title: 'A Complete Destination for Business.',
   body:
-    "RAC Tower is a 45,000 sq. ft., 10-floor, professionally managed environment built for the way business actually happens today. It isn't a single-purpose office building. It brings work, creation, hosting and recovery into one structured space, so businesses can operate, meet, create and grow without stepping outside.",
-  /* Verbatim fragments lifted out of the paragraph above — reused for emphasis,
-     never reworded. Each string appears exactly as written in the brief. */
-  figures: ['45,000 sq. ft.', '10-floor', '300+ workstations'],
+    'RAC Tower is a 45,000+ sq. ft., 10-floor business destination designed around the evolving needs of modern businesses. Bringing together workspaces, creative facilities, corporate offices, event spaces, hospitality and wellness, it offers a setting where businesses can work, create, connect and grow.',
+  figures: [
+    { value: '45,000+ sq. ft.', label: 'Total Built-up Area' },
+    { value: '10 Floors', label: 'Dedicated Business Spaces' },
+    { value: '300+ Workstations', label: 'For Professionals and Teams' },
+  ],
 }
 
 export const positioning = {
@@ -109,10 +114,136 @@ export const positioning = {
     { is: 'A launchpad for startups', isNot: 'A founder-only club' },
     { is: 'Open to businesses beyond RAC', isNot: 'An internal RAC office only' },
     { is: 'A long-term operating base', isNot: 'A short-term rental setup' },
-    { is: 'The corporate headquarters of RAC', isNot: null },
+    { is: 'The corporate headquarters of RAC', isNot: 'Just a corporate address' },
   ],
+  floorPrompt: {
+    question: "What's on each floor?",
+    subtitle: 'Walk through all ten floors.',
+    cta: 'See All Floors',
+  },
   closingLine:
     "RAC Tower isn't a place you rent a desk in. It's a place your business operates from.",
+}
+
+export const whyDifferent = {
+  eyebrow: 'Why RAC Tower',
+  title: 'Why Is RAC Tower Different',
+  items: [
+    {
+      term: 'Professionally managed.',
+      detail: 'The tower runs on defined systems, SOPs and reporting structures, not just access to space.',
+    },
+    {
+      term: 'Built for more than desks.',
+      detail: 'Studios, labs, a convention hall, wellness spaces and rooftop dining sit alongside the workspaces.',
+    },
+    {
+      term: 'Open beyond RAC.',
+      detail: "It is RAC's headquarters, and it welcomes other businesses, teams and professionals.",
+    },
+    {
+      term: 'A launchpad for startups.',
+      detail: 'The RAC Startup Program gives founders a Growth Manager and a structured roadmap.',
+    },
+    {
+      term: 'An operating base.',
+      detail: 'It is designed for businesses that want to operate from here, not only visit.',
+    },
+  ],
+}
+
+export const gallery = {
+  eyebrow: 'Gallery',
+  title: 'See the Tower Before You Visit.',
+  intro: 'A look at the spaces, studios and corners that make up RAC Tower.',
+  items: [
+    {
+      label: 'Exterior',
+      caption: 'RAC Tower, Calicut.',
+      src: '/assets/tower-night.jpg',
+      alt: 'RAC Tower exterior illuminated at night in Calicut',
+    },
+    {
+      label: 'Interiors',
+      caption: 'Spaces designed for work, conversation and everything in between.',
+      src: '/images/work-discussion.jpg',
+      alt: 'Collaborative interior spaces at RAC Tower',
+    },
+    {
+      label: 'Office and Workstations',
+      caption: 'Desks and offices for individuals, teams and leadership.',
+      src: '/images/work-coworking.webp',
+      alt: 'Open-plan workstations and private offices',
+    },
+    {
+      label: 'Studios and Labs',
+      caption: 'Studios for content, labs for technology.',
+      src: '/images/create-branding-studio.webp',
+      alt: 'Creative production studio and technology labs',
+    },
+    {
+      label: 'Convention Hall',
+      caption: 'Room for pitches, launches and large gatherings.',
+      src: '/images/host-convention.jpg',
+      alt: '100-seater convention hall for pitches and events',
+    },
+    {
+      label: 'Wellness and Recreation',
+      caption: 'Fitness, calm and play within the same building.',
+      src: '/images/recharge-gym.jpg',
+      alt: 'Wellness, fitness and recreation facilities',
+    },
+    {
+      label: 'Rooftop and Cafe',
+      caption: 'Eat, meet and take a break.',
+      src: '/images/recharge-restaurant.jpg',
+      alt: 'Rooftop dining and Richersip Cafe',
+    },
+  ],
+  prompt: 'Want to see it for real?',
+  cta: 'Schedule a Visit',
+}
+
+export const contactSection = {
+  eyebrow: 'Get in Touch',
+  title: 'Find Your Place in the Tower.',
+  intro:
+    "Whether you're exploring workspace, planning an event or want to join our startup program, send us a message.",
+  findUsLabel: 'Find Us',
+  reachUsLabel: 'Reach Us',
+  followLabel: 'Follow RAC Tower',
+  enquiryTab: 'Enquiry Form',
+  visitTab: 'Book a Visit',
+  enquiry: {
+    interests: [
+      'Workspace',
+      'Startup Program',
+      'Event or venue booking',
+      'Studios and labs',
+      'Visit or tour',
+      'Other',
+    ],
+    fields: {
+      name: 'Full name',
+      phone: 'Phone',
+      email: 'Email',
+      company: 'Company (optional)',
+      interest: "I'm interested in",
+      message: 'Message',
+    },
+    cta: 'Send Enquiry',
+  },
+  visit: {
+    intro: 'See the spaces in person. Choose a date and our team will arrange a walkthrough.',
+    fields: {
+      name: 'Name',
+      phone: 'Phone',
+      date: 'Preferred date',
+      time: 'Preferred time',
+      purpose: 'Purpose of visit',
+    },
+    cta: 'Book a Visit',
+  },
 }
 
 export const facilities = {
@@ -121,7 +252,7 @@ export const facilities = {
     {
       id: 'work',
       name: 'Work Space',
-      intro: 'Structured environments built for focused, professional work.',
+      intro: 'A range of work settings designed to accommodate individuals, growing teams and established businesses.',
       image: '/images/work-open-plan.jpg',
       alt: 'Open-plan floor of workstations under linear lighting',
       gallery: [
@@ -130,18 +261,18 @@ export const facilities = {
         { src: '/images/work-discussion.jpg', alt: 'An informal discussion over laptops' },
       ],
       items: [
-        { term: '300+ workstations.', detail: 'Flexible seating for individuals and teams.' },
-        { term: 'Private offices.', detail: 'Dedicated, closed spaces for teams that need one.' },
-        { term: 'Executive workspaces.', detail: 'Premium spaces suited for leadership.' },
-        { term: 'Meeting rooms.', detail: 'For internal discussions and client meetings.' },
-        { term: 'Conference rooms.', detail: 'For larger, formal business meetings.' },
-        { term: 'Discussion areas.', detail: 'Open, informal spots for quick conversations.' },
+        { term: '300+ Workstations', detail: 'Dedicated workstations for individuals and teams.' },
+        { term: 'Private Offices', detail: 'Enclosed workspaces for businesses that need their own setting.' },
+        { term: 'Executive Workspaces', detail: 'Professional office environments for leadership and senior teams.' },
+        { term: 'Meeting Rooms', detail: 'Dedicated spaces for team discussions and business meetings.' },
+        { term: 'Conference Rooms', detail: 'Settings for formal meetings, presentations and discussions.' },
+        { term: 'Discussion Areas', detail: 'Shared spaces for quick conversations and collaborative thinking.' },
       ],
     },
     {
       id: 'create',
       name: 'Create',
-      intro: 'Facilities built for businesses that build their own content and brand.',
+      intro: 'Dedicated facilities for content production, creative work, brand development and technology-led activities.',
       image: '/images/create-video.jpg',
       alt: 'A cinema camera on a lit video-production set',
       gallery: [
@@ -150,17 +281,17 @@ export const facilities = {
         { src: '/images/create-studio.jpg', alt: 'A production and recording desk' },
       ],
       items: [
-        { term: 'Podcast studios.', detail: 'Fully equipped for recording and production.' },
-        { term: 'Video-production facilities.', detail: 'For shoots, edits and brand content.' },
-        { term: 'Interview spaces.', detail: 'Set up for panels, interviews and recordings.' },
-        { term: 'Branding and creative facilities.', detail: 'For design and creative work.' },
-        { term: 'Technology-focused workspaces.', detail: 'For tech and product teams.' },
+        { term: 'Podcast Studios', detail: 'Purpose-built spaces for recording podcasts and audio content.' },
+        { term: 'Video Production Facilities', detail: 'Spaces equipped for video shoots and content production.' },
+        { term: 'Interview Spaces', detail: 'Dedicated settings for interviews and recorded conversations.' },
+        { term: 'Branding & Creative Facilities', detail: 'Workspaces that support creative development and brand-building activities.' },
+        { term: 'Technology-Focused Workspaces', detail: 'Environments designed for technology-driven projects and innovation.' },
       ],
     },
     {
       id: 'host',
       name: 'Meet & Host',
-      intro: 'Spaces designed for gatherings that require structure and scale.',
+      intro: 'Spaces that bring people together from focused boardroom discussions to larger professional gatherings.',
       image: '/images/host-convention.jpg',
       alt: 'A full convention hall facing a presentation screen',
       gallery: [
@@ -169,36 +300,35 @@ export const facilities = {
         { src: '/images/work-discussion.jpg', alt: 'A working session in progress' },
       ],
       items: [
-        { term: '100-seater convention hall.', detail: 'For large events and gatherings.' },
-        { term: '40-seater round-table hall.', detail: 'For focused group discussions.' },
-        { term: 'Corporate events.', detail: 'Space for launches, meets and functions.' },
-        { term: 'Workshops.', detail: 'A dedicated setup for training and sessions.' },
-        { term: 'Presentations.', detail: 'Equipped for pitches and formal presentations.' },
-        { term: 'Leadership discussions.', detail: 'A private setting for leadership meets.' },
-        { term: 'Professional gatherings.', detail: 'Space for networking and meetups.' },
+        { term: '100-Seater Convention Hall', detail: 'A dedicated venue for conventions, presentations and large gatherings.' },
+        { term: '40-Seater Round-Table Hall', detail: 'An interactive setting for discussions, meetings and group sessions.' },
+        { term: 'Corporate Event Spaces', detail: 'Venues for business events, launches and professional occasions.' },
+        { term: 'Workshop Facilities', detail: 'Spaces suited for training sessions, workshops and knowledge-sharing activities.' },
+        { term: 'Presentation Facilities', detail: 'Settings equipped to support professional presentations and demonstrations.' },
+        { term: 'Leadership Discussion Spaces', detail: 'Dedicated environments for strategic conversations and executive meetings.' },
+        { term: 'Professional Gathering Areas', detail: 'Spaces that encourage networking and interaction among professionals.' },
       ],
     },
     {
       id: 'recharge',
       name: 'Recharge & Connect',
-      intro: 'Recovery and informal spaces that support sustained performance.',
+      intro: 'Beyond the workday, RAC Tower offers recreational, wellness and hospitality facilities that add another dimension to the workplace experience.',
       image: '/images/recharge-restaurant.jpg',
       alt: 'A warmly lit rooftop restaurant interior',
       gallery: [
         { src: '/images/recharge-gym.jpg', alt: 'A workout in the gym' },
-        { src: '/images/recharge-cafe.jpg', alt: 'The premium café' },
+        { src: '/images/recharge-cafe.jpg', alt: 'The Richersip Cafe' },
         { src: '/images/recharge-gaming.jpg', alt: 'A gaming zone set up for breaks' },
       ],
       items: [
-        { term: 'Gym.', detail: 'For a workout during or after work hours.' },
-        { term: 'Steam and sauna.', detail: 'For recovery and relaxation.' },
-        { term: 'Relaxation pods.', detail: 'Quiet spaces to rest and reset.' },
-        { term: 'Recreational areas.', detail: 'Informal spaces to unwind.' },
-        { term: 'Gaming zones.', detail: 'A casual space for breaks.' },
-        { term: 'Premium café.', detail: 'For coffee, quick bites and informal chats.' },
-        { term: 'Rooftop restaurant.', detail: 'For meals and informal meetings.' },
-        { term: 'Informal meeting environments.', detail: 'Relaxed spots for conversations.' },
-        { term: 'Hospitality spaces.', detail: 'For hosting guests and visitors.' },
+        { term: 'Gym', detail: 'A dedicated space to stay active during or after work hours.' },
+        { term: 'Relaxation Pods', detail: 'Quiet spaces to take a break and recharge.' },
+        { term: 'Recreational Areas', detail: 'Informal settings to unwind between work hours.' },
+        { term: 'Gaming Zones', detail: 'Spaces for casual recreation and entertainment.' },
+        { term: 'Richersip Cafe', detail: 'A welcoming spot for coffee, quick bites and informal conversations.' },
+        { term: 'Rooftop Restaurant', detail: 'A dining destination for meals and social gatherings.' },
+        { term: 'Informal Meeting Environments', detail: 'Relaxed settings for conversations outside the traditional meeting room.' },
+        { term: 'Hospitality Spaces', detail: 'Welcoming environments for hosting guests and visitors.' },
       ],
     },
   ],
@@ -378,27 +508,419 @@ export const footer = {
 /* Navigation labels are section titles taken verbatim from the brief — no
    invented wayfinding words. */
 export const nav = [
-  { label: 'Facilities', href: '#facilities' },
-  { label: 'Build Your Startup', href: '#startup' },
-  { label: 'Why RAC Tower', href: '#why' },
-  { label: "Who It's For", href: '#who' },
+  { label: 'About', href: '/about', isPage: true },
+  { label: 'Floors & Spaces', href: '/floors', isPage: true },
+  { label: 'Facilities', href: '/facilities', isPage: true },
+  { label: 'Startup Program', href: '/startup', isPage: true },
+  { label: 'Gallery', href: '/gallery', isPage: true },
+  { label: 'Contact', href: '/contact', isPage: true },
 ]
 
-export const floorConcept = {
-  eyebrow: 'Floor-Wise Concept',
-  title: 'Facilities and Floor-Wise Concept',
+export const aboutPage = {
+  eyebrow: 'WHAT IS RAC TOWER',
+  headline: 'More Than You Might Expect.',
   intro:
-    'A 10-floor, professionally managed destination bringing together dedicated functional levels for work, creation, innovation, events, and wellness under one address.',
+    'A 10-floor business destination in Calicut, designed to do more than provide space. It brings together workspaces, creative studios, event spaces, wellness and the support to help businesses grow.',
+  whatIsTitle: 'What Is RAC Tower?',
+  whatIsBody:
+    'RAC Tower is a project of RAC and a premium business destination in Calicut (Kozhikode). Across 45,000+ sq. ft. and ten floors, it brings workspaces, corporate offices, creative studios, innovation labs, event spaces, hospitality and wellness under one address, professionally managed from the ground floor to the rooftop.',
+  whatIsSecondary:
+    'It is the corporate headquarters of RAC, and it is open to businesses and professionals beyond it.',
+  whyCalicut: {
+    eyebrow: 'Location Advantage',
+    title: 'Why Calicut?',
+    subtitle: 'Calicut gives a business reach, talent and room to grow.',
+    items: [
+      {
+        term: 'Well connected.',
+        detail: 'Air, rail and road links to Kerala, Bengaluru and the Gulf.',
+      },
+      {
+        term: 'Skilled talent.',
+        detail: 'Skilled professionals available to hire locally.',
+      },
+      {
+        term: 'Practical costs.',
+        detail: 'Real-estate, operating and hiring costs that suit growing businesses.',
+      },
+      {
+        term: 'Global ties.',
+        detail: 'A strong NRI presence and connections across the world.',
+      },
+      {
+        term: 'A growing startup scene.',
+        detail: 'A developing startup and technology environment.',
+      },
+      {
+        term: 'A strong academic base.',
+        detail: 'Educational institutions in and around the city, including NIT Calicut and IIM Kozhikode.',
+      },
+    ],
+  },
+  cta: {
+    title: 'Find Your Place at RAC Tower.',
+    body: 'Looking for a workspace? Planning a business event? Interested in exploring what RAC Tower has to offer?',
+    subBody: "Let's help you find the right space for your needs.",
+    primaryCta: 'Enquire Now',
+    secondaryCta: 'Book a Visit',
+  },
+}
+
+export const findUs = {
+  eyebrow: 'Find Us',
+  title: 'A New Address for Businesses in Calicut.',
+  body:
+    'Located in Calicut, Kerala, RAC Tower offers a dedicated destination for businesses, professionals and organisations looking for a place to work, meet and connect.',
+  secondaryBody:
+    "Whether you're visiting for a meeting, exploring workspace options or attending an event, RAC Tower welcomes you.",
+  mapLabel: 'Location: MAP',
+  directionsCta: 'Get Directions',
+  directionsHref: 'https://maps.google.com/?q=Calicut,Kerala',
+  visitCta: 'Schedule a Visit',
+}
+
+export const startupTeaser = {
+  eyebrow: 'RAC Startup Program',
+  title: 'Have a Business Idea Worth Building?',
+  body:
+    'Explore the RAC Startup Program and discover a structured approach to taking your business forward.',
+  cta: 'Explore the Program',
+}
+
+export const startupPage = {
+  eyebrow: 'RAC STARTUP PROGRAM',
+  headline: 'Build, launch and scale with structure.',
+  intro:
+    'A structured program inside RAC Tower for founders who want to build, launch and scale. It brings together infrastructure, capital guidance, mentorship and execution support, with a dedicated Growth Manager beside you.',
+  whoCanApply: {
+    eyebrow: 'Eligibility',
+    title: 'Who Can Apply?',
+    items: [
+      {
+        title: 'Aspiring Founders',
+        detail:
+          'You have a problem worth solving or a market insight, and need help with ideation, prototyping, branding and launch.',
+      },
+      {
+        title: 'Early-Stage Startups',
+        detail:
+          'You are building toward your first traction and need structure around product, positioning and execution.',
+      },
+      {
+        title: 'Startups with MVP or Early Traction',
+        detail:
+          'You have a product, customer feedback or paying customers, and need support with positioning, branding, sales or operations.',
+      },
+    ],
+  },
+  support: {
+    eyebrow: 'What You Get',
+    title: 'Support and Services',
+    growthManager: {
+      title: 'Dedicated Growth Manager',
+      lead: 'Every startup is paired with a Growth Manager who:',
+      bullets: [
+        'Tracks KPIs and milestones',
+        'Coordinates technology, marketing, sales, finance and legal teams',
+        'Supports fundraising and investor conversations',
+        'Holds regular progress reviews',
+      ],
+    },
+    roadmap: {
+      title: '12-Month Growth Roadmap',
+      detail:
+        'A structured roadmap that plans the path through burn, breakeven, return and profit. An extension of up to 18 months is available for correction or optimisation.',
+    },
+    onboarding: {
+      title: 'Founder Onboarding',
+      lead: 'Before the roadmap begins, founders are onboarded on:',
+      bullets: [
+        'Startup fundamentals and market understanding',
+        'MVP and product-building logic',
+        'Branding and positioning',
+        'Sales and pricing frameworks',
+        'Finance and runway management',
+        'Leadership fundamentals',
+        'Tower systems, SOPs and reporting structure',
+      ],
+    },
+    peerEnvironment: {
+      title: 'A Peer Environment',
+      detail: 'Work alongside 30 to 50 founders on your floor, all building in the same space.',
+    },
+  },
+  selection: {
+    eyebrow: 'How It Works',
+    title: 'Selection Process',
+    steps: [
+      {
+        title: 'Application',
+        detail: 'Submit your application through the RAC Startup Portal.',
+      },
+      {
+        title: 'Internal Screening',
+        detail: 'The RAC team reviews and verifies it.',
+      },
+      {
+        title: 'Online Interview',
+        detail: 'We assess founder clarity, market understanding, commitment and feasibility.',
+      },
+      {
+        title: 'Final Pitch',
+        detail: 'Selected applicants present to RAC management with the required documents.',
+      },
+    ],
+  },
+  cta: {
+    prompt: 'The first step is an application.',
+    button: 'Start Your Application',
+  },
+}
+
+export const facilitiesPage = {
+  eyebrow: 'Amenities & Facilities',
+  headline: 'All day, all here.',
+  intro: "First meeting to final break, it's all here.",
+  groups: [
+    {
+      id: 'work',
+      number: '01',
+      name: 'Work Space',
+      intro: 'Settings for individuals, growing teams and established businesses.',
+      image: '/images/work-open-plan.jpg',
+      alt: 'Open-plan floor of workstations under linear lighting',
+      items: [
+        { term: '300+ Workstations', detail: 'Desks for individuals and teams.' },
+        { term: 'Private Offices', detail: 'Enclosed offices for businesses that need their own space.' },
+        { term: 'Executive Workspaces', detail: 'Offices for leadership and senior teams.' },
+        { term: 'Meeting Rooms', detail: 'Rooms for team meetings and client conversations.' },
+        { term: 'Conference Rooms', detail: 'Space for formal meetings and presentations.' },
+        { term: 'Discussion Areas', detail: 'Open spots for quick, collaborative conversations.' },
+      ],
+    },
+    {
+      id: 'create',
+      number: '02',
+      name: 'Create',
+      intro: 'Space to produce, design and build.',
+      image: '/images/create-video.jpg',
+      alt: 'A cinema camera on a lit video-production set',
+      items: [
+        { term: 'Podcast Studios', detail: 'Rooms for recording audio and podcasts.' },
+        { term: 'Video Production Facilities', detail: 'Space to shoot and produce video.' },
+        { term: 'Interview Spaces', detail: 'Settings for recorded conversations and interviews.' },
+        { term: 'Branding & Creative Facilities', detail: 'Workspaces for design and brand building.' },
+        { term: 'Technology-Focused Workspaces', detail: 'Environments for technology and innovation projects.' },
+      ],
+    },
+    {
+      id: 'host',
+      number: '03',
+      name: 'Meet & Host',
+      intro: 'From focused boardroom discussions to larger professional gatherings.',
+      image: '/images/host-convention.jpg',
+      alt: 'A full convention hall facing a presentation screen',
+      items: [
+        { term: '100-Seater Convention Hall', detail: 'For conventions, presentations and large events.' },
+        { term: '40-Seater Round-Table Hall', detail: 'For discussions and group sessions.' },
+        { term: 'Corporate Event Spaces', detail: 'For launches, business events and professional occasions.' },
+        { term: 'Workshop Facilities', detail: 'For training and knowledge sharing.' },
+        { term: 'Presentation Facilities', detail: 'For demonstrations and presentations.' },
+        { term: 'Leadership Discussion Spaces', detail: 'For strategic and executive meetings.' },
+        { term: 'Professional Gathering Areas', detail: 'For networking between professionals.' },
+      ],
+    },
+    {
+      id: 'recharge',
+      number: '04',
+      name: 'Recharge & Connect',
+      intro: 'Wellness, recreation and hospitality for the time around the work.',
+      image: '/images/recharge-restaurant.jpg',
+      alt: 'A warmly lit rooftop restaurant interior',
+      items: [
+        { term: 'Gym', detail: 'Training before, during or after work.' },
+        { term: 'Relaxation Pods', detail: 'Quiet corners for a short break.' },
+        { term: 'Recreational Areas', detail: 'Informal spaces to unwind.' },
+        { term: 'Gaming Zones', detail: 'Casual recreation and entertainment.' },
+        { term: 'Richersip Cafe', detail: 'Coffee, quick bites and informal conversations.' },
+        { term: 'Rooftop Restaurant', detail: 'Meals and social gatherings.' },
+        { term: 'Informal Meeting Environments', detail: 'Relaxed spaces for conversations outside the meeting room.' },
+        { term: 'Hospitality Spaces', detail: 'Space to host guests and visitors.' },
+      ],
+    },
+  ],
+  cta: {
+    prompt: 'Looking for something specific?',
+    button: 'Contact Us',
+  },
+}
+
+export const floorsPage = {
+  eyebrow: 'FLOORS & SPACES',
+  headline: 'Each Floor, a Different Role.',
+  intro:
+    'Walk through RAC Tower one floor at a time, from the first greeting at reception to the rooftop.',
   floors: [
     {
       level: 'Ground Floor',
       tag: 'Floor 00',
-      title: 'Reception, Help Desk and Richersip Café',
+      title: 'Reception, Help Desk and Richersip Cafe',
       description:
-        'The ground floor is designed as the main reception and visitor-facing area.',
+        'The first stop for every visitor. Reception and the help desk handle arrivals and enquiries, while the cafe and waiting lounge give guests and teams a place to settle in and talk.',
+      image: '/images/recharge-cafe.jpg',
+      alt: 'Richersip Cafe and ground floor reception lounge',
+      facilities: [
+        'Help desk and visitor support',
+        'Richersip Cafe',
+        'Waiting lounge',
+        'Space for informal discussions and networking',
+      ],
+    },
+    {
+      level: 'Floors 01 and 02',
+      tag: 'Floors 01 & 02',
+      title: 'Co-working and Collaboration',
+      description:
+        'Flexible workspace for startups, freelancers and business teams, with room for both focused work and working together. Across the two floors: 160+ flexible workstations and capacity for 320+ seats.',
+      image: '/images/work-coworking.webp',
+      alt: 'Co-working and collaboration workstations across Floors 01 and 02',
+      facilities: [
+        'Flexible workstations',
+        'Meeting pods',
+        'Mini conference hall',
+        'Lounge area',
+        'Informal discussion and collaboration spaces',
+      ],
+    },
+    {
+      level: 'Floor 03',
+      tag: 'Floor 03',
+      title: 'Co-working and Growth Services',
+      description:
+        'Everyday workspace with growth support close at hand. Growth Manager and Floor Manager cabins are on the floor, near the teams they work with.',
+      image: '/images/work-open-plan.jpg',
+      alt: 'Floor 03 co-working and growth services workspace',
+      facilities: [
+        'Growth and Floor Manager cabins',
+        'Main workstations',
+        'Meeting pods',
+        'Conference room',
+        'Workstation lounge',
+      ],
+    },
+    {
+      level: 'Floor 04',
+      tag: 'Floor 04',
+      title: 'Convention and Networking Hall',
+      description:
+        'The floor for bigger gatherings: startup pitches, investor meetings and professional events, with a VIP lounge and guest rooms for hosting.',
+      image: '/images/host-convention.jpg',
+      alt: 'Convention and networking hall on Floor 04',
+      facilities: ['Convention halls', 'VIP lounge', 'Guest rooms'],
+    },
+    {
+      level: 'Floor 05',
+      tag: 'Floor 05',
+      title: 'Marketing and Brand Innovation Hub',
+      description:
+        'A creative floor for building brands and producing content, with studios for podcasts, production and design.',
+      image: '/images/create-branding-studio.webp',
+      alt: 'Marketing and brand innovation studio on Floor 05',
+      facilities: [
+        'Open studio',
+        'Marketing desk',
+        'Podcast studio',
+        'Production suite',
+        'Creative studios',
+        'Seating area',
+        'Open-air space',
+      ],
+    },
+    {
+      level: 'Floor 06',
+      tag: 'Floor 06',
+      title: 'Software and Hardware Innovation Labs',
+      description:
+        'Technical workspace for software, engineering and technology projects, including a high-spec lab for AI development and an innovation lab for testing new ideas.',
+      image: '/images/create-tech-lab.webp',
+      alt: 'Software and hardware innovation labs on Floor 06',
+      facilities: [
+        'IT workspace',
+        'Conference room',
+        'Waiting area',
+        'AI & high-spec lab',
+        'Lounge area',
+        'Innovation lab',
+      ],
+    },
+    {
+      level: 'Floor 07',
+      tag: 'Floor 07',
+      title: 'Wellness and Creativity Zone',
+      description:
+        'A floor for the part of the day beyond the desk: training, stillness and play, all inside the same building.',
+      image: '/images/recharge-gym.jpg',
+      alt: 'Wellness, fitness and recreation zone on Floor 07',
+      facilities: [
+        'Fitness area',
+        'Yoga/Meditation hall',
+        'VR and gaming zone',
+        'Library',
+        'Mind Peace Center',
+      ],
+    },
+    {
+      level: 'Floor 08',
+      tag: 'Floor 08',
+      title: 'Corporate and Investor Offices',
+      description:
+        "RAC's corporate hub, set up for leadership, corporate operations and investor conversations.",
+      image: '/images/work-boardroom.jpg',
+      alt: 'Executive conference room and corporate offices on Floor 08',
+      facilities: [
+        'Large conference room',
+        'Office cabins',
+        'Waiting areas',
+        'Executive lounge',
+        "RAC Chairman's Cabin",
+      ],
+    },
+    {
+      level: 'Floor 09',
+      tag: 'Rooftop — Floor 09',
+      title: 'Food Court and F&B Innovation Zone',
+      description:
+        'The top of the tower is for food, hospitality and meeting people, from casual meals to food and beverage research.',
+      image: '/images/recharge-restaurant.jpg',
+      alt: 'Rooftop food court and F&B innovation zone on Floor 09',
+      facilities: [
+        'Food court with multiple outlets',
+        'Food and beverage research centre',
+        'Social and networking space',
+      ],
+    },
+  ],
+  cta: {
+    prompt: 'See it in person.',
+    button: 'Book a Visit',
+  },
+}
+
+export const floorConcept = {
+  eyebrow: 'A Closer Look',
+  title: 'Discover What Lies Within.',
+  intro:
+    'From the welcoming reception on the ground floor to the rooftop experience, each level of RAC Tower has been designed with a distinct purpose. Take a closer look at the spaces, facilities and experiences that make up this ten-floor destination.',
+  floors: [
+    {
+      level: 'Ground Floor',
+      tag: 'Floor 00',
+      title: 'Reception, Help Desk and Richersip Cafe',
+      description:
+        'The first point of contact, bringing together reception, visitor support and cafe spaces.',
       facilities: [
         'Help desk and visitor support.',
-        'Richersip Café.',
+        'Richersip Cafe.',
         'Waiting lounge.',
         'Space for informal discussions and networking.',
       ],
@@ -408,7 +930,7 @@ export const floorConcept = {
       tag: 'Floors 01 & 02',
       title: 'Co-working and Collaboration',
       description:
-        'These floors are designed for startups, freelancers, and business teams with more than 160 flexible workstations across these floors and a capacity figure of 320+ seats.',
+        'Flexible workspaces designed for startups, freelancers and business teams to work and collaborate.',
       capacity: '160+ flexible workstations · 320+ seats capacity',
       facilities: [
         'Flexible workstations.',
@@ -423,7 +945,7 @@ export const floorConcept = {
       tag: 'Floor 03',
       title: 'Co-working and Growth Services',
       description:
-        'This floor combines workspaces with business support functions.',
+        'A workspace that combines everyday business operations with dedicated growth support.',
       facilities: [
         'Growth And Floor Manager Cabins.',
         'Main Workstations.',
@@ -437,7 +959,7 @@ export const floorConcept = {
       tag: 'Floor 04',
       title: 'Convention and Networking Hall',
       description:
-        'The convention and networking facility is intended for startup pitches, investor meetings, and professional events.',
+        'A professional setting for business events, startup pitches, investor meetings and networking.',
       facilities: [
         'Convention Halls.',
         'VIP Lounge.',
@@ -449,7 +971,7 @@ export const floorConcept = {
       tag: 'Floor 05',
       title: 'Marketing and Brand Innovation Hub',
       description:
-        'A dedicated creative and production hub supporting branding, media, and digital execution.',
+        'A creative space for brand development, content production and marketing activities.',
       facilities: [
         'Open Studio.',
         'Marketing Desk.',
@@ -465,7 +987,7 @@ export const floorConcept = {
       tag: 'Floor 06',
       title: 'Software and Hardware Innovation Labs',
       description:
-        'Specialised technical workspaces and high-spec laboratories for advanced engineering.',
+        'Dedicated technical environments for software development, engineering and technology innovation.',
       facilities: [
         'IT Workspace.',
         'Conference Room.',
@@ -480,7 +1002,7 @@ export const floorConcept = {
       tag: 'Floor 07',
       title: 'Wellness and Creativity Zone',
       description:
-        'The floor is intended for fitness, relaxation, and recreation.',
+        'A space for fitness, relaxation, recreation and activities beyond the workday.',
       facilities: [
         'Fitness Area.',
         'Yoga/Meditation Hall.',
@@ -494,13 +1016,13 @@ export const floorConcept = {
       tag: 'Floor 08',
       title: 'Corporate and Investor Offices',
       description:
-        'This floor is described as the corporate hub within RAC Tower.',
+        'An executive environment for corporate operations, leadership and investor interactions.',
       facilities: [
         'Large conference room.',
         'Office cabins.',
         'Waiting areas.',
         'Executive lounge.',
-        'Chairman Cabin.',
+        'RAC Chairman’s Cabin.',
       ],
     },
     {
@@ -508,10 +1030,9 @@ export const floorConcept = {
       tag: 'Floor 09',
       title: 'Food Court and F&B Innovation Zone',
       description:
-        'The rooftop is presented as a food, hospitality, and networking area.',
+        'A rooftop destination for dining, and social gatherings.',
       facilities: [
         'Food court with multiple outlets.',
-        'Cloud kitchens.',
         'Food and beverage research centre.',
         'Social and networking space.',
       ],
