@@ -1,0 +1,262 @@
+/* ==========================================================================
+   RAC Tower — Inner Pages Design System (Scoped strictly to .inner-page)
+   Home page styles in src/index.css remain completely untouched.
+   ========================================================================== */
+
+.inner-page {
+  --ip-bg: #000000;
+  --ip-surface: #0a0a0a;
+  --ip-card: #111111;
+  --ip-card-elevated: #161616;
+  --ip-text: #ffffff;
+  --ip-muted: #a1a1aa;
+  --ip-accent: #ffffff;
+  --ip-glass-bg: rgba(255, 255, 255, 0.04);
+  --ip-glass-border: rgba(255, 255, 255, 0.1);
+  --ip-glass-hover-border: rgba(255, 255, 255, 0.28);
+  --ip-radius: 20px;
+
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--ip-bg);
+  color: var(--ip-text);
+  overflow-x: clip;
+}
+
+/* Faint architectural dot grid with radial fade */
+.ip-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 100%);
+}
+
+/* Slow-floating blurred ambient orbs */
+@keyframes ipOrbFloatA {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(40px, -30px, 0) scale(1.08);
+  }
+}
+
+@keyframes ipOrbFloatB {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-35px, 35px, 0) scale(1.06);
+  }
+}
+
+.ip-orb-a {
+  animation: ipOrbFloatA 18s ease-in-out infinite;
+}
+
+.ip-orb-b {
+  animation: ipOrbFloatB 22s ease-in-out infinite;
+}
+
+/* Glassmorphism card with 20px radius & hover lift + glow */
+.ip-glass-card {
+  background: var(--ip-glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--ip-glass-border);
+  border-radius: var(--ip-radius);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ip-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ip-glass-hover-border);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 40px rgba(255, 255, 255, 0.06);
+}
+
+/* Primary & Secondary Inner Buttons */
+.ip-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--ip-accent);
+  color: #000000;
+  padding: 0.9rem 1.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ip-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.25);
+}
+
+.ip-btn-primary svg,
+.ip-btn-outline svg {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ip-btn-primary:hover svg,
+.ip-btn-outline:hover svg {
+  transform: translateX(4px);
+}
+
+.ip-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--ip-text);
+  padding: 0.9rem 1.85rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ip-btn-outline:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.12);
+}
+
+/* Dual opposite-direction marquee */
+@keyframes ipMarqueeLeft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ipMarqueeRight {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ip-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ipMarqueeLeft 30s linear infinite;
+}
+
+.ip-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: ipMarqueeRight 34s linear infinite;
+}
+
+.ip-marquee-track:hover,
+.ip-marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Outlined editorial text that fills on scroll */
+.ip-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+}
+
+/* CTA Banner animated gradient sweep & subtle Ken Burns */
+@keyframes ipCtaGlow {
+  0%, 100% { transform: translate3d(-10%, -10%, 0) scale(1); opacity: 0.25; }
+  50% { transform: translate3d(15%, 10%, 0) scale(1.18); opacity: 0.4; }
+}
+
+@keyframes ipCtaDrift {
+  0%, 100% { transform: scale(1.04); }
+  50% { transform: scale(1.12); }
+}
+
+.ip-cta-glow {
+  animation: ipCtaGlow 12s ease-in-out infinite;
+}
+
+.ip-cta-bg {
+  animation: ipCtaDrift 20s ease-in-out infinite;
+}
+
+/* Floating label inputs for Contact page */
+.ip-float-group {
+  position: relative;
+}
+
+.ip-float-input {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  padding: 1.25rem 0 0.5rem;
+  font-size: 0.9375rem;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ip-float-input:focus {
+  border-bottom-color: #ffffff;
+  box-shadow: 0 2px 0 -1px rgba(255, 255, 255, 0.35);
+}
+
+.ip-float-label {
+  position: absolute;
+  left: 0;
+  top: 1.15rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  transition: transform 0.25s ease, color 0.25s ease, font-size 0.25s ease;
+}
+
+.ip-float-input:focus+.ip-float-label,
+.ip-float-input:not(:placeholder-shown)+.ip-float-label,
+.ip-float-input[type='date']+.ip-float-label,
+.ip-float-input[type='time']+.ip-float-label {
+  transform: translateY(-1.15rem);
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Disable heavy ambient effects on mobile & reduced motion */
+@media (max-width: 767px),
+(prefers-reduced-motion: reduce) {
+
+  .ip-orb-a,
+  .ip-orb-b,
+  .ip-marquee-track {
+    animation: none !important;
+  }
+
+  .ip-glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

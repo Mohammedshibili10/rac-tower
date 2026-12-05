@@ -4,24 +4,24 @@ import { useGsapContext } from '../../lib/useGsap'
 import { facilities } from '../../data/content'
 import { FacilityIcon, TERM_ICON } from '../../lib/facilityIcons'
 
-const AUTO_ADVANCE_MS = 5000
+const AUTO_ADVANCE_MS = 6000
 
 /**
- * SECTION 4 — Features/Services. A shorter photo band carries the selector
- * and the one giant swapping headline; the facilities themselves live below
- * it on plain black as a flexible, icon-led card grid — one card per item —
- * so the list scales cleanly from six items up to nine without ever reading
- * as a cramped bullet list.
+ * FACILITIES — Interactive Architectural Showcase + Bento Grid.
+ * Left: Featured category photo with thumbnail switcher from `group.gallery`.
+ * Right: Staggered Bento cards for every facility in the selected group.
  */
 export default function Features() {
   const [active, setActive] = useState(0)
+  const [previewIdx, setPreviewIdx] = useState(null)
   const [paused, setPaused] = useState(false)
   const group = facilities.groups[active]
-  const bgRoot = useRef(null)
+  const animRoot = useRef(null)
 
-  // Auto-advances through the facility groups on a timer, pausing while the
-  // pointer is over the section so a hovered/selected group doesn't get
-  // yanked away mid-read.
+  useEffect(() => {
+    setPreviewIdx(null)
+  }, [active])
+
   useEffect(() => {
     if (paused) return
     const id = setInterval(() => {
@@ -30,131 +30,172 @@ export default function Features() {
     return () => clearInterval(id)
   }, [paused])
 
-  // Scoped to the section root (set up below) so it mounts once for the
-  // page-load reveal of the index list.
   const root = useGsapContext(() => {
     gsap.fromTo(
-      '.feature-index-item',
-      { autoAlpha: 0, x: -16 },
+      '.fac-sec-head',
+      { autoAlpha: 0, y: 24 },
       {
         autoAlpha: 1,
-        x: 0,
-        stagger: 0.06,
-        duration: 0.6,
+        y: 0,
+        stagger: 0.08,
+        duration: 0.7,
         ease: 'power3.out',
-        scrollTrigger: { trigger: root.current, start: 'top 75%' },
+        scrollTrigger: { trigger: root.current, start: 'top 78%' },
       },
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // Re-runs on every group switch — scoped to its own DOM node (bgRoot)
-  // rather than reusing `root`, since a second gsap.context() sharing the
-  // same root element as an existing, still-live context is what produced
-  // the "Invalid scope" / target-not-found warnings.
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.feature-bg img',
-        { autoAlpha: 0, scale: 1.12 },
-        { autoAlpha: 1, scale: 1.04, duration: 1.1, ease: 'power2.out' },
+        '.fac-stage-img',
+        { autoAlpha: 0, scale: 1.06 },
+        { autoAlpha: 1, scale: 1, duration: 0.85, ease: 'power3.out' },
       )
       gsap.fromTo(
-        '.feature-headline',
-        { autoAlpha: 0, yPercent: 30 },
-        { autoAlpha: 1, yPercent: 0, duration: 0.6, ease: 'power3.out' },
-      )
-      gsap.fromTo(
-        '.feature-panel',
+        '.fac-bento-card',
         { autoAlpha: 0, y: 16 },
-        { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out', delay: 0.15 },
+        { autoAlpha: 1, y: 0, stagger: 0.04, duration: 0.45, ease: 'power2.out' },
       )
-      gsap.fromTo(
-        '.feature-card',
-        { autoAlpha: 0, y: 18 },
-        { autoAlpha: 1, y: 0, stagger: 0.05, duration: 0.5, ease: 'power2.out', delay: 0.2 },
-      )
-    }, bgRoot)
+    }, animRoot)
     return () => ctx.revert()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active])
+
+  const mainImage =
+    previewIdx !== null && group.gallery?.[previewIdx]
+      ? group.gallery[previewIdx].src
+      : group.image
+  const mainAlt =
+    previewIdx !== null && group.gallery?.[previewIdx]
+      ? group.gallery[previewIdx].alt
+      : group.alt
 
   return (
     <section
       id="facilities"
       ref={root}
-      className="relative overflow-hidden bg-black"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      className="relative overflow-hidden bg-black py-24 text-white sm:py-32 lg:py-40"
     >
-      <div ref={bgRoot}>
-      <div className="relative min-h-[78svh] overflow-hidden">
-        <div key={group.id} className="feature-bg absolute inset-0" aria-hidden="true">
-          <img src={group.image} alt="" className="h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-linear-to-t from-black via-black/55 to-black/45" />
-          <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/20 to-black/40" />
-        </div>
+      <div className="px-5 sm:px-10 lg:px-16">
+        {/* TOP HEADER + CATEGORY TABS */}
+        <div className="flex flex-col gap-8 border-b border-white/10 pb-10 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="fac-sec-head label-tag text-white/45">{facilities.title}</p>
+            <h2 className="fac-sec-head text-xxl balance mt-4 text-white">
+              {group.name}
+            </h2>
+          </div>
 
-        <div className="relative z-10 flex h-full min-h-[78svh] flex-col px-5 pt-28 pb-4 sm:px-10 sm:pt-32 sm:pb-5 lg:px-16 lg:pt-40 lg:pb-6">
-          <p className="label-tag text-white/50">{facilities.title}</p>
-
-          {/* Compact index — small, unchanging scale */}
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 sm:mt-10">
-            {facilities.groups.map((g, i) => (
-              <li key={g.id} className="feature-index-item">
+          <div className="fac-sec-head flex flex-wrap gap-2">
+            {facilities.groups.map((g, i) => {
+              const isSelected = active === i
+              return (
                 <button
+                  key={g.id}
                   type="button"
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}
-                  aria-pressed={active === i}
-                  className={`label-tag border-b pb-1 transition-colors duration-400 ${
-                    active === i ? 'border-white text-white' : 'border-white/15 text-white/40 hover:text-white/70'
+                  aria-pressed={isSelected}
+                  className={`flex items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-medium tracking-wide transition-all duration-300 sm:text-sm ${
+                    isSelected
+                      ? 'bg-white text-black'
+                      : 'border border-white/15 bg-white/[0.02] text-white/65 hover:border-white/35 hover:text-white'
                   }`}
                 >
-                  {String(i + 1).padStart(2, '0')} — {g.name}
+                  <span className={`font-mono text-[11px] ${isSelected ? 'text-black/60' : 'text-white/40'}`}>
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span>{g.name}</span>
                 </button>
-              </li>
-            ))}
-          </ul>
-
-          {/* The one giant headline — swaps with the selection */}
-          <div className="flex flex-1 items-center">
-            <h3 key={group.id} className="feature-headline text-hero balance text-white">
-              {group.name}
-            </h3>
-          </div>
-
-          <div key={group.id + '-panel'} className="feature-panel max-w-lg">
-            <p className="pretty text-sm leading-relaxed text-white/70 sm:text-base">{group.intro}</p>
+              )
+            })}
           </div>
         </div>
-      </div>
 
-      {/* Facility tiles — a proper wrapping grid rather than a single row
-          forced to shrink: a fixed column count per breakpoint means a
-          6-item group and a 9-item group both stay readable, wrapping into
-          as many rows as the group needs instead of squeezing every item
-          into one cramped line. Each tile carries a top rule rather than a
-          full border box, keeping the treatment light. */}
-      <div className="relative px-5 pt-2 pb-14 sm:px-10 sm:pt-3 sm:pb-16 lg:px-16 lg:pt-4 lg:pb-20">
-        <div key={group.id + '-grid'} className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {group.items.map((item) => (
-            <div
-              key={item.term}
-              className="feature-card group flex min-w-0 flex-col gap-4 border-t border-white/15 pt-5 transition-colors duration-400 hover:border-white/40"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors duration-400 group-hover:border-white/40">
-                <FacilityIcon name={TERM_ICON[item.term]} className="h-5 w-5" />
-              </span>
-              <h4 className="text-base leading-snug font-semibold text-white sm:text-lg">
-                {item.term.replace(/\.$/, '')}
-              </h4>
-              <p className="pretty text-sm leading-relaxed text-white/50">{item.detail}</p>
+        {/* MAIN 12-COLUMN SHOWCASE + BENTO GRID */}
+        <div ref={animRoot} className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+          {/* LEFT — FEATURED VISUAL STAGE */}
+          <div className="flex flex-col justify-between gap-5 lg:col-span-5">
+            <div className="relative flex-1 overflow-hidden rounded-3xl border border-white/12 bg-white/[0.02]">
+              <img
+                key={mainImage}
+                src={mainImage}
+                alt={mainAlt}
+                className="fac-stage-img h-full min-h-[340px] w-full object-cover sm:min-h-[420px]"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black via-black/35 to-transparent" />
+
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <span className="font-mono text-xs tracking-widest text-white/60">
+                  {String(active + 1).padStart(2, '0')} / {String(facilities.groups.length).padStart(2, '0')}
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-semibold text-white sm:text-3xl">
+                  {group.name}
+                </h3>
+                <p className="pretty mt-2 text-sm leading-relaxed text-white/75 sm:text-base">
+                  {group.intro}
+                </p>
+              </div>
             </div>
-          ))}
+
+            {/* Thumbnail Strip */}
+            {group.gallery && group.gallery.length > 0 && (
+              <div className="grid grid-cols-4 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setPreviewIdx(null)}
+                  className={`overflow-hidden rounded-xl border transition-all duration-300 ${
+                    previewIdx === null ? 'border-white opacity-100' : 'border-white/15 opacity-50 hover:opacity-85'
+                  }`}
+                >
+                  <img src={group.image} alt={group.alt} className="aspect-[16/10] w-full object-cover" />
+                </button>
+                {group.gallery.map((thumb, idx) => (
+                  <button
+                    key={thumb.src + idx}
+                    type="button"
+                    onClick={() => setPreviewIdx(idx)}
+                    className={`overflow-hidden rounded-xl border transition-all duration-300 ${
+                      previewIdx === idx ? 'border-white opacity-100' : 'border-white/15 opacity-50 hover:opacity-85'
+                    }`}
+                  >
+                    <img src={thumb.src} alt={thumb.alt} className="aspect-[16/10] w-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT — BENTO FACILITY CARDS */}
+          <div
+            key={group.id + '-bento'}
+            className="grid gap-4 sm:grid-cols-2 lg:col-span-7"
+          >
+            {group.items.map((item) => (
+              <div
+                key={item.term}
+                className="fac-bento-card group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:border-white/30 hover:bg-white/[0.05]"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.03] text-white/85 transition-colors duration-300 group-hover:border-white group-hover:bg-white group-hover:text-black">
+                    <FacilityIcon name={TERM_ICON[item.term]} className="h-5 w-5" />
+                  </span>
+                </div>
+
+                <div className="mt-6">
+                  <h4 className="text-lg leading-snug font-semibold text-white">
+                    {item.term.replace(/\.$/, '')}
+                  </h4>
+                  <p className="pretty mt-2 text-sm leading-relaxed text-white/55">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
       </div>
     </section>
   )

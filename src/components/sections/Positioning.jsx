@@ -1,72 +1,118 @@
+import { useState } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGsapContext } from '../../lib/useGsap'
 import { scrollToHash } from '../../lib/smoothScroll'
 import { positioning } from '../../data/content'
 
+gsap.registerPlugin(ScrollTrigger)
+
 /**
- * A dedicated comparison section, rebuilt as a card grid: each row becomes
- * one bordered card holding both halves — the "is" statement with its
- * checkmark up top, the dismissed "is not" struck through beneath — so the
- * pairing survives at a glance without needing a table or two parallel
- * columns, and the grid itself carries the same card language used across
- * the rest of the site.
+ * WHAT RAC TOWER IS (AND ISN'T) — Sticky-counter scroll-synced comparison:
+ * Left column stays pinned with the headline, giant gradient step number
+ * (01–07), and progress bar; right column scrolls through dark rounded
+ * cards that illuminate as they enter center focus.
  */
 export default function Positioning({ onSeeFloors }) {
+  const [active, setActive] = useState(0)
+
   const root = useGsapContext(() => {
-    gsap.fromTo(
-      '.pos-card',
-      { autoAlpha: 0, y: 26 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        stagger: 0.08,
-        duration: 0.6,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: root.current, start: 'top 75%' },
-      },
-    )
+    gsap.utils.toArray('.pos-step-card').forEach((card, i) => {
+      ScrollTrigger.create({
+        trigger: card,
+        start: 'top center',
+        end: 'bottom center',
+        onEnter: () => setActive(i),
+        onEnterBack: () => setActive(i),
+      })
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  return (
-    <section id="positioning" ref={root} className="relative bg-black py-24 text-white sm:py-32 lg:py-40">
-      <div className="px-5 sm:px-10 lg:px-16">
-        <p className="label-tag text-white/45">{positioning.title}</p>
+  const total = positioning.rows.length
+  const progress = ((active + 1) / total) * 100
 
-        <div className="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {positioning.rows.map((row) => (
-            <div
-              key={row.is}
-              className="pos-card group flex h-full flex-col rounded-2xl border border-white/12 bg-white/[0.02] p-6 transition-colors duration-400 hover:border-white/25 sm:p-7"
-            >
-              <div className="flex items-start gap-3">
-                <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white">
-                  <CheckIcon className="h-3 w-3 text-black" />
-                </span>
-                <p className="text-xl-display balance min-h-[3.15em] font-medium text-white">{row.is}</p>
+  return (
+    <section id="positioning" ref={root} className="relative bg-black py-16 text-white sm:py-24 lg:py-28">
+      <div className="px-5 sm:px-10 lg:px-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-8">
+          {/* LEFT COLUMN — STICKY HEADLINE + GIANT COUNTER + PROGRESS BAR */}
+          <div className="lg:sticky lg:top-28 lg:col-span-5">
+            <div className="flex items-center gap-2.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-white/80" aria-hidden="true" />
+              <p className="label-tag text-white/55">{positioning.title}</p>
+            </div>
+
+            <h2 className="mt-5 font-display text-4xl leading-[1.04] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
+              {positioning.isLabel},
+              <br />
+              <span className="text-white/45">and what it isn&apos;t.</span>
+            </h2>
+
+            {/* Giant gradient number */}
+            <div className="mt-10 sm:mt-14">
+              <div
+                key={active}
+                className="font-display text-[7.5rem] leading-none font-bold tracking-tighter select-none sm:text-[9.5rem] lg:text-[11.5rem]"
+                style={{
+                  background: 'linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0.06) 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  animation: 'posNumIn 0.35s ease-out',
+                }}
+              >
+                {String(active + 1).padStart(2, '0')}
               </div>
 
-              {row.isNot && (
-                <>
-                  <div className="my-5 h-px w-full bg-white/8" aria-hidden="true" />
-                  <div className="flex items-start gap-3">
-                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/20">
-                      <CrossIcon className="h-2.5 w-2.5 text-white/40" />
-                    </span>
-                    <p className="pretty text-sm text-white/40 line-through decoration-white/20">
-                      {row.isNot}
-                    </p>
-                  </div>
-                </>
-              )}
+              {/* Progress bar */}
+              <div className="mt-7 h-[2px] w-56 overflow-hidden rounded-full bg-white/15 sm:w-64">
+                <div
+                  className="h-full rounded-full bg-white transition-all duration-400 ease-out"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
             </div>
-          ))}
+          </div>
+
+          {/* RIGHT COLUMN — SCROLL-SYNCED CARDS */}
+          <div className="space-y-6 lg:col-span-7">
+            {positioning.rows.map((row, i) => {
+              const isActive = i === active
+              return (
+                <article
+                  key={row.is}
+                  onClick={() => setActive(i)}
+                  className={`pos-step-card cursor-pointer rounded-2xl border p-8 transition-all duration-500 sm:p-12 ${
+                    isActive
+                      ? 'border-white/25 bg-white/[0.04] opacity-100 shadow-[0_0_40px_rgba(255,255,255,0.03)]'
+                      : 'border-white/10 bg-white/[0.015] opacity-40 hover:opacity-70'
+                  }`}
+                >
+                  <p className="label-tag text-white/45">
+                    {String(i + 1).padStart(2, '0')} · {positioning.isLabel}
+                  </p>
+
+                  <h3 className="mt-4 font-display text-2xl leading-snug font-semibold tracking-tight text-white sm:text-3xl lg:text-4xl">
+                    {row.is}
+                  </h3>
+
+                  {row.isNot && (
+                    <p className="mt-5 flex items-center gap-2.5 text-base leading-relaxed text-white/55 sm:text-lg">
+                      <span className="label-tag text-white/35">{positioning.isNotLabel}:</span>
+                      <span className="line-through decoration-white/35">{row.isNot}</span>
+                    </p>
+                  )}
+                </article>
+              )
+            })}
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-2xl border border-white/12 bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:p-8">
+        {/* FLOOR PROMPT CALLOUT */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/12 bg-white/[0.02] p-7 sm:flex-row sm:items-center sm:p-9">
           <div>
             <h3 className="text-xl-display font-medium text-white">{positioning.floorPrompt.question}</h3>
-            <p className="mt-1 text-sm text-white/60 sm:text-base">{positioning.floorPrompt.subtitle}</p>
+            <p className="mt-1.5 text-sm text-white/55 sm:text-base">{positioning.floorPrompt.subtitle}</p>
           </div>
           <a
             href="#floors"
@@ -95,22 +141,13 @@ export default function Positioning({ onSeeFloors }) {
           </a>
         </div>
       </div>
+
+      <style>{`
+        @keyframes posNumIn {
+          from { opacity: 0; transform: translateY(8px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </section>
-  )
-}
-
-function CheckIcon({ className = '' }) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
-      <path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-function CrossIcon({ className = '' }) {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className={className}>
-      <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
   )
 }
