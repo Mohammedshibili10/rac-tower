@@ -1,0 +1,90 @@
+/* ==========================================================================
+   RAC Tower — Facilities Journey (/facilities)
+   Strictly scoped to .fac-journey so Home and other pages are untouched.
+   ========================================================================== */
+
+.fac-journey {
+  --fj-bg: #000000;
+  --fj-surface: #0a0a0a;
+  --fj-text: #ffffff;
+  --fj-muted: #a1a1aa;
+
+  position: relative;
+  background-color: var(--fj-bg);
+  color: var(--fj-text);
+  overflow-x: clip;
+}
+
+.fj-outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.32);
+}
+
+.fj-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 30%, transparent 100%);
+}
+
+.fj-dot-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 25%, transparent 100%);
+}
+
+@keyframes fjMarqueeL {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes fjMarqueeR {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.fj-marquee-l {
+  display: flex;
+  width: max-content;
+  animation: fjMarqueeL 28s linear infinite;
+}
+
+.fj-marquee-r {
+  display: flex;
+  width: max-content;
+  animation: fjMarqueeR 32s linear infinite;
+}
+
+.fj-marquee-l:hover,
+.fj-marquee-r:hover {
+  animation-play-state: paused;
+}
+
+@keyframes fjOrbDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(32px, -24px, 0) scale(1.08); }
+}
+
+.fj-orb {
+  animation: fjOrbDrift 16s ease-in-out infinite;
+}
+
+/* Cursor spotlight surface */
+.fj-spotlight {
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 65%
+  );
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .fj-marquee-l,
+  .fj-marquee-r,
+  .fj-orb {
+    animation: none !important;
+  }
+}

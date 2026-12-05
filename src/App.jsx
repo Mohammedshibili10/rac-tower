@@ -95,17 +95,17 @@ export default function App() {
 
       <main>
         {page === 'about' ? (
-          <AboutPage onNavigateHash={navigateToHash} />
+          <AboutPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
         ) : page === 'floors' ? (
-          <FloorsPage onNavigateHash={navigateToHash} />
+          <FloorsPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
         ) : page === 'facilities' ? (
-          <FacilitiesPage onNavigateHash={navigateToHash} />
+          <FacilitiesPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
         ) : page === 'startup' ? (
-          <StartupPage onNavigateHash={navigateToHash} />
+          <StartupPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
         ) : page === 'gallery' ? (
-          <GalleryPage onNavigateHash={navigateToHash} />
+          <GalleryPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
         ) : page === 'contact' ? (
-          <ContactPage />
+          <ContactPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
         ) : (
           <>
             <Hero />
