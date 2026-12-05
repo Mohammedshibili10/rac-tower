@@ -3,12 +3,19 @@ import { nav, hero, ui } from '../data/content'
 import { scrollToHash } from '../lib/smoothScroll'
 
 /**
- * Minimal by design: a small mark top-left, a single toggle top-right. The
- * menu itself is a full-black takeover with oversized type — treated as its
- * own brief moment rather than a conventional dropdown.
+ * Top navigation bar: desktop inline links + primary CTA, with a full-black
+ * mobile drawer toggled from the right on smaller viewports.
  */
-export default function Nav() {
+export default function Nav({ currentPage = 'home', onNavigatePage, onNavigateHash }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -21,44 +28,92 @@ export default function Nav() {
     }
   }, [open])
 
-  const go = (hash) => (e) => {
+  const go = (item) => (e) => {
     e.preventDefault()
     setOpen(false)
-    scrollToHash(hash)
+    if (typeof item === 'string') {
+      if (item === '#top') {
+        if (currentPage !== 'home' && onNavigatePage) {
+          onNavigatePage('/')
+        } else {
+          scrollToHash('#top')
+        }
+        return
+      }
+      if (onNavigateHash) onNavigateHash(item)
+      else scrollToHash(item)
+      return
+    }
+    if (item.isPage && onNavigatePage) {
+      onNavigatePage(item.href)
+      return
+    }
+    if (onNavigateHash) onNavigateHash(item.href)
+    else scrollToHash(item.href)
   }
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between p-5 sm:p-8 lg:p-10">
+      <header
+        className={`fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-4 transition-colors duration-300 sm:px-8 lg:px-12 ${scrolled || open
+          ? 'border-b border-white/10 bg-black/80 backdrop-blur-md'
+          : 'bg-gradient-to-b from-black/70 to-transparent'
+          }`}
+      >
         <a
           href="#top"
           onClick={go('#top')}
-          className="pointer-events-auto"
+          className="shrink-0"
           aria-label={hero.headline}
         >
           <img src="/assets/rac-logo-white.svg" alt="" aria-hidden="true" className="h-5 w-auto sm:h-6" />
         </a>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="site-menu"
-          className="pointer-events-auto label-tag flex items-center gap-3 text-white/80 transition-colors hover:text-white"
-        >
-          {open ? ui.menuClose : ui.menuOpen}
-          <span className="relative block h-2.5 w-4">
-            <span className={`absolute left-0 block h-px w-full bg-current transition-all duration-300 ${open ? 'top-1.25 rotate-45' : 'top-0'}`} />
-            <span className={`absolute left-0 block h-px w-full bg-current transition-all duration-300 ${open ? 'top-1.25 -rotate-45' : 'top-2.5'}`} />
-          </span>
-        </button>
+        <nav aria-label={hero.headline} className="hidden items-center gap-7 lg:flex">
+          {nav.map((item) => {
+            const isActive =
+              item.isPage &&
+              ((item.href === '/about' && currentPage === 'about') ||
+                (item.href === '/floors' && currentPage === 'floors') ||
+                (item.href === '/facilities' && currentPage === 'facilities') ||
+                (item.href === '/startup' && currentPage === 'startup') ||
+                (item.href === '/gallery' && currentPage === 'gallery') ||
+                (item.href === '/contact' && currentPage === 'contact'))
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={go(item)}
+                className={`label-tag whitespace-nowrap transition-colors duration-300 ${isActive ? 'text-white' : 'text-white/70 hover:text-white'
+                  }`}
+              >
+                {item.label}
+              </a>
+            )
+          })}
+        </nav>
+
+        <div className="flex items-center gap-4 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            className="label-tag flex items-center gap-3 text-white/80 transition-colors hover:text-white lg:hidden"
+          >
+            {open ? ui.menuClose : ui.menuOpen}
+            <span className="relative block h-2.5 w-4">
+              <span className={`absolute left-0 block h-px w-full bg-current transition-all duration-300 ${open ? 'top-1.25 rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 block h-px w-full bg-current transition-all duration-300 ${open ? 'top-1.25 -rotate-45' : 'top-2.5'}`} />
+            </span>
+          </button>
+        </div>
       </header>
 
       <div
         id="site-menu"
-        className={`fixed inset-0 z-40 flex flex-col justify-center bg-black px-6 transition-opacity duration-500 sm:px-12 lg:px-20 ${
-          open ? 'visible opacity-100' : 'invisible opacity-0'
-        }`}
+        className={`fixed inset-0 z-40 flex flex-col justify-center bg-black px-6 transition-opacity duration-500 sm:px-12 lg:px-20 ${open ? 'visible opacity-100' : 'invisible opacity-0'
+          }`}
       >
         <nav aria-label={hero.headline}>
           <ul>
@@ -66,11 +121,10 @@ export default function Nav() {
               <li key={item.href} className="overflow-hidden border-b border-white/10">
                 <a
                   href={item.href}
-                  onClick={go(item.href)}
+                  onClick={go(item)}
                   style={{ transitionDelay: open ? `${90 + i * 70}ms` : '0ms' }}
-                  className={`text-xxl font-display block py-4 text-white/85 transition-all duration-500 hover:text-white sm:py-6 ${
-                    open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-                  }`}
+                  className={`text-xxl font-display block py-4 text-white/85 transition-all duration-500 hover:text-white sm:py-6 ${open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+                    }`}
                 >
                   {item.label}
                 </a>
@@ -78,17 +132,6 @@ export default function Nav() {
             ))}
           </ul>
         </nav>
-
-        <a
-          href="#waitlist"
-          onClick={go('#waitlist')}
-          style={{ transitionDelay: open ? `${90 + nav.length * 70}ms` : '0ms' }}
-          className={`label-tag mt-10 inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-4 text-black transition-all duration-500 ${
-            open ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
-        >
-          {hero.primaryCta}
-        </a>
       </div>
     </>
   )

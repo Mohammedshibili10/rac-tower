@@ -42,8 +42,8 @@ export default function Introduction() {
       <div className="px-5 sm:px-10 lg:px-16">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <p className="intro-fade label-tag text-white/45">Overview</p>
-            <h2 className="intro-fade text-xxl balance mt-5 text-white">A Complete Professional Destination</h2>
+            <p className="intro-fade label-tag text-white/45">{overview.eyebrow}</p>
+            <h2 className="intro-fade text-xxl balance mt-5 text-white">{overview.title}</h2>
             <p className="intro-fade pretty mt-8 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
               {overview.body}
             </p>
@@ -51,9 +51,10 @@ export default function Introduction() {
 
           <div className="intro-stats divide-y divide-white/10 border-t border-white/10 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10">
             {overview.figures.map((figure, i) => (
-              <div key={figure} className="intro-stat py-6 first:pt-0 lg:first:pt-1">
+              <div key={figure.value} className="intro-stat py-6 first:pt-0 lg:first:pt-1">
                 <p className="label-tag text-white/35">{String(i + 1).padStart(2, '0')}</p>
-                <p className="font-display balance mt-3 text-3xl text-white sm:text-4xl">{figure}</p>
+                <p className="font-display balance mt-3 text-3xl text-white sm:text-4xl">{figure.value}</p>
+                <p className="mt-2 text-sm text-white/50">{figure.label}</p>
               </div>
             ))}
           </div>

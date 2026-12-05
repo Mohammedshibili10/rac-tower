@@ -1,22 +1,82 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/sections/Hero'
 import Introduction from './components/sections/Introduction'
+import WhyDifferent from './components/sections/WhyDifferent'
 import Positioning from './components/sections/Positioning'
 import Features from './components/sections/Features'
-import Process from './components/sections/Process'
 import ImmersiveSection from './components/sections/ImmersiveSection'
-import Story from './components/sections/Story'
 import Gallery from './components/sections/Gallery'
 import Statement from './components/sections/Statement'
+import FindUs from './components/sections/FindUs'
 import FinalCTA from './components/sections/FinalCTA'
-import { initSmoothScroll } from './lib/smoothScroll'
+import AboutPage from './pages/AboutPage'
+import FloorsPage from './pages/FloorsPage'
+import FacilitiesPage from './pages/FacilitiesPage'
+import StartupPage from './pages/StartupPage'
+import GalleryPage from './pages/GalleryPage'
+import ContactPage from './pages/ContactPage'
+import { initSmoothScroll, scrollToHash } from './lib/smoothScroll'
 import { ui } from './data/content'
 
+function getPageFromPath() {
+  if (typeof window === 'undefined') return 'home'
+  const clean = window.location.pathname.replace(/\/+$/, '')
+  if (clean === '/about') return 'about'
+  if (clean === '/floors') return 'floors'
+  if (clean === '/facilities') return 'facilities'
+  if (clean === '/startup') return 'startup'
+  if (clean === '/gallery') return 'gallery'
+  if (clean === '/contact') return 'contact'
+  return 'home'
+}
+
 export default function App() {
+  const [page, setPage] = useState(getPageFromPath)
+
   useEffect(() => {
     initSmoothScroll()
+    const onPopState = () => setPage(getPageFromPath())
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  const navigateToPage = useCallback((path) => {
+    const targetPage =
+      path === '/about'
+        ? 'about'
+        : path === '/floors'
+          ? 'floors'
+          : path === '/facilities'
+            ? 'facilities'
+            : path === '/startup'
+              ? 'startup'
+              : path === '/gallery'
+                ? 'gallery'
+                : path === '/contact'
+                  ? 'contact'
+                  : 'home'
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path)
+    }
+    setPage(targetPage)
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [])
+
+  const navigateToHash = useCallback(
+    (hash) => {
+      if (page !== 'home') {
+        window.history.pushState({}, '', `/${hash}`)
+        setPage('home')
+        requestAnimationFrame(() => {
+          setTimeout(() => scrollToHash(hash), 80)
+        })
+      } else {
+        scrollToHash(hash)
+      }
+    },
+    [page],
+  )
 
   return (
     <>
@@ -27,19 +87,39 @@ export default function App() {
         {ui.skipLink}
       </a>
 
-      <Nav />
+      <Nav
+        currentPage={page}
+        onNavigatePage={navigateToPage}
+        onNavigateHash={navigateToHash}
+      />
 
       <main>
-        <Hero />
-        <Introduction />
-        <Positioning />
-        <Features />
-        <Process />
-        <ImmersiveSection />
-        <Story />
-        <Gallery />
-        <Statement />
-        <FinalCTA />
+        {page === 'about' ? (
+          <AboutPage onNavigateHash={navigateToHash} />
+        ) : page === 'floors' ? (
+          <FloorsPage onNavigateHash={navigateToHash} />
+        ) : page === 'facilities' ? (
+          <FacilitiesPage onNavigateHash={navigateToHash} />
+        ) : page === 'startup' ? (
+          <StartupPage onNavigateHash={navigateToHash} />
+        ) : page === 'gallery' ? (
+          <GalleryPage onNavigateHash={navigateToHash} />
+        ) : page === 'contact' ? (
+          <ContactPage />
+        ) : (
+          <>
+            <Hero />
+            <Introduction />
+            <WhyDifferent />
+            <Positioning onSeeFloors={() => navigateToPage('/floors')} />
+            <Features />
+            <ImmersiveSection />
+            <Gallery />
+            <Statement />
+            <FindUs />
+            <FinalCTA />
+          </>
+        )}
       </main>
     </>
   )

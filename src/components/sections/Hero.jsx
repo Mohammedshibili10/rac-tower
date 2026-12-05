@@ -139,9 +139,12 @@ export default function Hero() {
         </p>
 
         <div className="hero-copy mt-8 flex flex-col gap-7 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
-          <p className="pretty invisible max-w-md text-[15px] leading-relaxed text-white/65 sm:text-base">
-            {hero.paragraph}
-          </p>
+          <div className="invisible max-w-lg space-y-3 text-[15px] leading-relaxed text-white/65 sm:text-base">
+            <p className="pretty">{hero.paragraph}</p>
+            {hero.secondaryParagraph && (
+              <p className="pretty text-white/55">{hero.secondaryParagraph}</p>
+            )}
+          </div>
 
           <div className="invisible flex flex-col gap-3 sm:flex-row">
             <a
