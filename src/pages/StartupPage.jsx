@@ -81,7 +81,6 @@ export default function StartupPage({ onNavigateHash, onNavigatePage }) {
         {/* 1. FULL-SCREEN HERO (#1) */}
         <InnerHero
           breadcrumb="Startup Program"
-          eyebrow={startupPage.eyebrow}
           title={startupPage.headline}
           subtitle={startupPage.intro}
           bgImage="/images/startup-founders.jpg"
@@ -154,9 +153,8 @@ export default function StartupPage({ onNavigateHash, onNavigatePage }) {
                               {String(i + 1).padStart(2, '0')}
                             </span>
                             <span
-                              className={`font-display text-xl font-medium transition-colors duration-300 sm:text-2xl ${
-                                isOpen ? 'text-white' : 'text-white/60 hover:text-white'
-                              }`}
+                              className={`font-display text-xl font-medium transition-colors duration-300 sm:text-2xl ${isOpen ? 'text-white' : 'text-white/60 hover:text-white'
+                                }`}
                             >
                               {item.title}
                             </span>
@@ -166,9 +164,8 @@ export default function StartupPage({ onNavigateHash, onNavigatePage }) {
                           </span>
                         </button>
                         <div
-                          className={`grid transition-all duration-300 ease-out ${
-                            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                          }`}
+                          className={`grid transition-all duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                            }`}
                         >
                           <div className="overflow-hidden">
                             <p className="pretty pt-3 pl-9 text-base leading-relaxed text-[#a1a1aa]">

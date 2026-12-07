@@ -55,7 +55,6 @@ export default function Hero() {
         { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.08 },
         1.15,
       )
-      .fromTo('.hero-scrollcue', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.6)
 
     // Slow, endless Ken Burns drift on the plate, independent of the entrance
     gsap.to('.hero-plate img', {
@@ -120,7 +119,7 @@ export default function Hero() {
 
       <div className="hero-veil pointer-events-none absolute inset-0 z-20 bg-black" />
 
-      <div className="relative z-10 w-full px-5 pb-14 sm:px-10 sm:pb-16 lg:px-16 lg:pb-20">
+      <div className="relative z-10 w-full px-5 pb-24 sm:px-10 sm:pb-28 lg:px-16 lg:pb-36">
         <div className="hero-eyebrow invisible flex items-center gap-3">
           <span className="h-px w-9 bg-white/60" aria-hidden="true" />
           <span className="label-tag text-white/75">{hero.subHeadline}</span>
@@ -138,14 +137,7 @@ export default function Hero() {
           {hero.heroLine}
         </p>
 
-        <div className="hero-copy mt-8 flex flex-col gap-7 sm:mt-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="invisible max-w-lg space-y-3 text-[15px] leading-relaxed text-white/65 sm:text-base">
-            <p className="pretty">{hero.paragraph}</p>
-            {hero.secondaryParagraph && (
-              <p className="pretty text-white/55">{hero.secondaryParagraph}</p>
-            )}
-          </div>
-
+        <div className="hero-copy mt-5 flex flex-col gap-7 sm:mt-6">
           <div className="invisible flex flex-col gap-3 sm:flex-row">
             <a
               href="#waitlist"
@@ -171,13 +163,6 @@ export default function Hero() {
             </a>
           </div>
         </div>
-      </div>
-
-      <div className="hero-scrollcue invisible pointer-events-none absolute right-6 bottom-6 z-10 flex items-center gap-2 sm:right-10">
-        <span className="label-tag text-white/45">{ui.scrollHint}</span>
-        <span className="flex h-9 w-5 items-start justify-center rounded-full border border-white/25 p-1.5">
-          <span className="h-1.5 w-px animate-bounce bg-white/60" />
-        </span>
       </div>
     </section>
   )
