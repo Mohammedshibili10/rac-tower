@@ -88,7 +88,6 @@ export default function FloorsPage({ onNavigateHash, onNavigatePage }) {
         {/* 1. FULL-SCREEN HERO (#1) */}
         <InnerHero
           breadcrumb="Floors & Spaces"
-          eyebrow={floorsPage.eyebrow}
           title={floorsPage.headline}
           subtitle={floorsPage.intro}
           bgImage="/images/why-floors.jpg"

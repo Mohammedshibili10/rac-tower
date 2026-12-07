@@ -115,7 +115,6 @@ export default function ContactPage({ onNavigateHash, onNavigatePage }) {
     >
       <InnerHero
         breadcrumb="Contact"
-        eyebrow={contactSection.eyebrow}
         title={contactSection.title}
         subtitle={contactSection.intro}
         bgImage="/assets/tower-bg.jpg"

@@ -74,7 +74,6 @@ export default function GalleryPage({ onNavigateHash, onNavigatePage }) {
         {/* 1. FULL-SCREEN HERO (#1) */}
         <InnerHero
           breadcrumb="Gallery"
-          eyebrow={gallery.eyebrow}
           title={gallery.title}
           subtitle={gallery.intro}
           bgImage="/images/create-branding-studio.webp"

@@ -96,7 +96,7 @@ export default function InnerHero({
           <span className="label-tag text-white/85">{breadcrumb}</span>
         </nav>
 
-        <p className="ih-fade label-tag text-white/60">{eyebrow}</p>
+        {eyebrow && <p className="ih-fade label-tag text-white/60">{eyebrow}</p>}
 
         {/* Word-reveal headline */}
         <h1 className="text-hero balance mt-4 max-w-5xl text-white">
