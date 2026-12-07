@@ -70,9 +70,8 @@ export default function FindUs() {
               <div className="relative aspect-[16/10] w-full bg-neutral-950">
                 <iframe
                   title="RAC Tower — Calicut, Kerala"
-                  src="https://www.google.com/maps?q=Calicut,Kerala,India&output=embed"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=75.7300%2C11.2100%2C75.8300%2C11.3000&layer=mapnik&marker=11.2588%2C75.7804"
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
                   className="h-full w-full border-0 opacity-85 grayscale invert contrast-90"
                 />
               </div>

@@ -18,20 +18,31 @@ export default function Statement() {
   const frontRef = useRef(null)
 
   const root = useGsapContext(() => {
-    const split = new SplitText(frontRef.current, { type: 'lines', linesClass: 'stmt-line' })
-    gsap.set(split.lines, { clipPath: 'inset(0 100% 0 0)' })
+    let split = null
+    let tl = null
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: root.current,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true,
-      },
-    })
-    split.lines.forEach((line) => {
-      tl.to(line, { clipPath: 'inset(0 0% 0 0)', ease: 'none', duration: 1 })
-    })
+    const initSplit = () => {
+      split = new SplitText(frontRef.current, { type: 'lines', linesClass: 'stmt-line' })
+      gsap.set(split.lines, { clipPath: 'inset(0 100% 0 0)' })
+
+      tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+      split.lines.forEach((line) => {
+        tl.to(line, { clipPath: 'inset(0 0% 0 0)', ease: 'none', duration: 1 })
+      })
+    }
+
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(initSplit)
+    } else {
+      initSplit()
+    }
 
     gsap.fromTo(
       '.stmt-bg img',
@@ -43,7 +54,10 @@ export default function Statement() {
       },
     )
 
-    return () => split.revert()
+    return () => {
+      tl?.kill()
+      split?.revert()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -56,12 +70,14 @@ export default function Statement() {
       </div>
 
       <div className="relative w-full max-w-5xl">
-        <p className="text-xxl balance text-center text-white/25">{positioning.closingLine}</p>
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <p ref={frontRef} className="text-xxl balance text-center text-white">
-            {positioning.closingLine}
-          </p>
-        </div>
+        <p className="text-xxl w-full text-center text-white/25">{positioning.closingLine}</p>
+        <p
+          ref={frontRef}
+          aria-hidden="true"
+          className="text-xxl pointer-events-none absolute inset-0 w-full text-center text-white"
+        >
+          {positioning.closingLine}
+        </p>
       </div>
     </section>
   )
