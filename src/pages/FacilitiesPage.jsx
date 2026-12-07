@@ -179,15 +179,15 @@ export default function FacilitiesPage({ onNavigateHash, onNavigatePage }) {
           <img
             src={facilitiesData.hero.image}
             alt={facilitiesData.hero.imageAlt}
-            className="fj-hero-img h-full w-full object-cover object-center opacity-40"
+            className="fj-hero-img h-full w-full object-cover object-center opacity-70"
           />
-          <div className="absolute inset-0 bg-linear-to-b from-black/80 via-black/55 to-black" />
+          <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/35 to-black" />
           <div className="grain absolute inset-0" />
         </div>
 
         <div className="relative z-10 max-w-5xl">
           <p className="label-tag text-white/60">{facilitiesData.hero.eyebrow}</p>
-          <h1 className="text-hero mt-5 text-white">
+          <h1 className="text-inner-hero mt-5 text-white">
             <span className="split-mask">
               <span className="fj-hero-word block">{facilitiesData.hero.title}</span>
             </span>
@@ -354,7 +354,7 @@ export default function FacilitiesPage({ onNavigateHash, onNavigatePage }) {
               </div>
             </div>
 
-            <div className="fj-create-glass border border-white/15 bg-black/65 p-8 backdrop-blur-xl sm:p-10 lg:col-span-7">
+            <div className="fj-create-glass border border-white/15 bg-black/65 p-5 backdrop-blur-xl sm:p-8 lg:col-span-7 lg:p-10">
               <ul className="divide-y divide-white/12">
                 {chCreate.items.map((item) => (
                   <li key={item.term} className="flex items-start gap-4 py-4">
@@ -511,8 +511,8 @@ export default function FacilitiesPage({ onNavigateHash, onNavigatePage }) {
               </button>
             </div>
 
-            <div className="grid grid-cols-12 gap-4 lg:col-span-6">
-              <div className="fj-col-up col-span-7 overflow-hidden border border-white/15">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 lg:col-span-6">
+              <div className="fj-col-up overflow-hidden border border-white/15 sm:col-span-7">
                 <img
                   key={chRecharge.tabImages[activeTab]}
                   src={chRecharge.tabImages[activeTab]}
@@ -521,7 +521,7 @@ export default function FacilitiesPage({ onNavigateHash, onNavigatePage }) {
                   className="aspect-[4/5] w-full object-cover transition-opacity duration-500"
                 />
               </div>
-              <div className="fj-col-down col-span-5 flex flex-col justify-end gap-4 pt-12">
+              <div className="fj-col-down grid grid-cols-2 gap-4 sm:col-span-5 sm:flex sm:flex-col sm:justify-end sm:pt-12">
                 <img
                   src="/images/recharge-cafe.jpg"
                   alt="Richersip Cafe"
@@ -543,7 +543,7 @@ export default function FacilitiesPage({ onNavigateHash, onNavigatePage }) {
       {/* 8. FINAL CTA — Matching InnerLayout CTA Banner */}
       <section id="fac-cta" className="relative overflow-hidden border-t border-white/10 bg-black py-14 sm:py-20">
         <div className="px-5 sm:px-10 lg:px-16">
-          <div className="ip-glass-card relative overflow-hidden p-8 sm:p-12 lg:p-16">
+          <div className="ip-glass-card relative overflow-hidden p-6 sm:p-12 lg:p-16">
             <div className="pointer-events-none absolute inset-0" aria-hidden="true">
               <img
                 src="/assets/tower-bg.jpg"

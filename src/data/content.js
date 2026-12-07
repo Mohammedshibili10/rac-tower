@@ -511,7 +511,6 @@ export const nav = [
   { label: 'About', href: '/about', isPage: true },
   { label: 'Floors & Spaces', href: '/floors', isPage: true },
   { label: 'Facilities', href: '/facilities', isPage: true },
-  { label: 'Startup Program', href: '/startup', isPage: true },
   { label: 'Gallery', href: '/gallery', isPage: true },
   { label: 'Contact', href: '/contact', isPage: true },
 ]

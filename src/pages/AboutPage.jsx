@@ -123,7 +123,6 @@ export default function AboutPage({ onNavigateHash, onNavigatePage }) {
         {/* 1. FULL-SCREEN HERO (#1) */}
         <InnerHero
           breadcrumb="About"
-          eyebrow={aboutPage.eyebrow}
           title={aboutPage.headline}
           subtitle={aboutPage.intro}
           bgImage="/assets/tower-day.jpg"
@@ -249,9 +248,58 @@ export default function AboutPage({ onNavigateHash, onNavigatePage }) {
         </section>
 
         {/* 5. SPLIT SCREEN — STICKY IMAGE + SCROLLING TEXT (#2) */}
-        <section className="border-t border-white/10 py-24 sm:py-32">
+        <section className="border-t border-white/10 py-16 sm:py-24 lg:py-32">
           <div className="px-5 sm:px-10 lg:px-16">
-            <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            {/* Mobile layout: each item displays its own image card so imagery stays visible while scrolling */}
+            <div className="lg:hidden">
+              <p className="label-tag text-[#a1a1aa]">{positioning.title}</p>
+
+              <div className="mt-6 space-y-5">
+                {positioning.rows.map((row, i) => (
+                  <article
+                    key={row.is}
+                    className="overflow-hidden rounded-2xl border border-white/12 bg-white/[0.02]"
+                  >
+                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                      <img
+                        src={POS_IMAGES[i % POS_IMAGES.length]}
+                        alt={row.is}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/25 to-transparent" />
+                      <p className="label-tag absolute bottom-3 left-4 text-white/80">
+                        {String(i + 1).padStart(2, '0')} · {positioning.isLabel}
+                      </p>
+                    </div>
+                    <div className="p-5">
+                      <h3 className="font-display text-xl font-semibold leading-snug text-white">
+                        {row.is}
+                      </h3>
+                      {row.isNot && (
+                        <p className="mt-2.5 text-sm text-[#a1a1aa] line-through decoration-white/35">
+                          {positioning.isNotLabel}: {row.isNot}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                <span className="text-sm text-[#a1a1aa]">{positioning.floorPrompt.question}</span>
+                <button
+                  type="button"
+                  onClick={() => onNavigatePage?.('/floors')}
+                  className="label-tag text-white underline underline-offset-4 hover:opacity-80"
+                >
+                  {positioning.floorPrompt.cta} →
+                </button>
+              </div>
+            </div>
+
+            {/* Desktop layout: sticky image + scrolling text */}
+            <div className="hidden lg:grid lg:grid-cols-12 lg:items-start lg:gap-12">
               <div className="lg:sticky lg:top-28 lg:col-span-5">
                 <p className="label-tag text-[#a1a1aa]">{positioning.title}</p>
                 <div className="mt-6 overflow-hidden border border-white/15">

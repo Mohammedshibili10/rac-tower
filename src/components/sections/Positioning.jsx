@@ -53,7 +53,7 @@ export default function Positioning({ onSeeFloors }) {
             <div className="mt-10 sm:mt-14">
               <div
                 key={active}
-                className="font-display text-[7.5rem] leading-none font-bold tracking-tighter select-none sm:text-[9.5rem] lg:text-[11.5rem]"
+                className="font-display text-[5.5rem] leading-none font-bold tracking-tighter select-none sm:text-[9.5rem] lg:text-[11.5rem]"
                 style={{
                   background: 'linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.45) 55%, rgba(255,255,255,0.06) 100%)',
                   WebkitBackgroundClip: 'text',
@@ -65,7 +65,7 @@ export default function Positioning({ onSeeFloors }) {
               </div>
 
               {/* Progress bar */}
-              <div className="mt-7 h-[2px] w-56 overflow-hidden rounded-full bg-white/15 sm:w-64">
+              <div className="mt-5 h-[2px] w-44 overflow-hidden rounded-full bg-white/15 sm:mt-7 sm:w-64">
                 <div
                   className="h-full rounded-full bg-white transition-all duration-400 ease-out"
                   style={{ width: `${progress}%` }}
@@ -82,11 +82,10 @@ export default function Positioning({ onSeeFloors }) {
                 <article
                   key={row.is}
                   onClick={() => setActive(i)}
-                  className={`pos-step-card cursor-pointer rounded-2xl border p-8 transition-all duration-500 sm:p-12 ${
-                    isActive
-                      ? 'border-white/25 bg-white/[0.04] opacity-100 shadow-[0_0_40px_rgba(255,255,255,0.03)]'
-                      : 'border-white/10 bg-white/[0.015] opacity-40 hover:opacity-70'
-                  }`}
+                  className={`pos-step-card cursor-pointer rounded-2xl border p-6 transition-all duration-500 sm:p-10 lg:p-12 ${isActive
+                    ? 'border-white/25 bg-white/[0.04] opacity-100 shadow-[0_0_40px_rgba(255,255,255,0.03)]'
+                    : 'border-white/10 bg-white/[0.015] opacity-40 hover:opacity-70'
+                    }`}
                 >
                   <p className="label-tag text-white/45">
                     {String(i + 1).padStart(2, '0')} · {positioning.isLabel}
@@ -96,49 +95,49 @@ export default function Positioning({ onSeeFloors }) {
                     {row.is}
                   </h3>
 
-                  {row.isNot && (
-                    <p className="mt-5 flex items-center gap-2.5 text-base leading-relaxed text-white/55 sm:text-lg">
-                      <span className="label-tag text-white/35">{positioning.isNotLabel}:</span>
-                      <span className="line-through decoration-white/35">{row.isNot}</span>
-                    </p>
-                  )}
+                    {row.isNot && (
+                      <p className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm leading-relaxed text-white/55 sm:mt-5 sm:text-lg">
+                        <span className="label-tag text-white/35">{positioning.isNotLabel}:</span>
+                        <span className="line-through decoration-white/35">{row.isNot}</span>
+                      </p>
+                    )}
                 </article>
               )
             })}
           </div>
         </div>
 
-        {/* FLOOR PROMPT CALLOUT */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/12 bg-white/[0.02] p-7 sm:flex-row sm:items-center sm:p-9">
-          <div>
-            <h3 className="text-xl-display font-medium text-white">{positioning.floorPrompt.question}</h3>
-            <p className="mt-1.5 text-sm text-white/55 sm:text-base">{positioning.floorPrompt.subtitle}</p>
-          </div>
-          <a
-            href="#floors"
-            onClick={(e) => {
-              e.preventDefault()
-              if (onSeeFloors) onSeeFloors()
-              else scrollToHash('#floors')
-            }}
-            className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition-transform duration-400 hover:-translate-y-0.5"
-          >
-            {positioning.floorPrompt.cta}
-            <svg
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
-              className="h-3.5 w-3.5 transition-transform duration-400 group-hover:translate-x-1"
+          {/* FLOOR PROMPT CALLOUT */}
+          <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/12 bg-white/[0.02] p-6 sm:mt-14 sm:flex-row sm:items-center sm:p-9">
+            <div>
+              <h3 className="text-xl-display font-medium text-white">{positioning.floorPrompt.question}</h3>
+              <p className="mt-1.5 text-sm text-white/55 sm:text-base">{positioning.floorPrompt.subtitle}</p>
+            </div>
+            <a
+              href="#floors"
+              onClick={(e) => {
+                e.preventDefault()
+                if (onSeeFloors) onSeeFloors()
+                else scrollToHash('#floors')
+              }}
+              className="group inline-flex shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition-transform duration-400 hover:-translate-y-0.5"
             >
-              <path
-                d="M1 8h13m0 0-4.5-4.5M14 8l-4.5 4.5"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </a>
+              {positioning.floorPrompt.cta}
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform duration-400 group-hover:translate-x-1"
+              >
+                <path
+                  d="M1 8h13m0 0-4.5-4.5M14 8l-4.5 4.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
         </div>
       </div>
 
@@ -148,6 +147,6 @@ export default function Positioning({ onSeeFloors }) {
           to { opacity: 1; transform: translateY(0); }
         }
       `}</style>
-    </section>
-  )
+            </section >
+            )
 }
