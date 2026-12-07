@@ -75,7 +75,7 @@ export default function ImmersiveSection() {
     >
       <Experience progressRef={progressRef} />
 
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-6 pb-14 sm:p-10 sm:pb-16 lg:p-14 lg:pb-16">
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4 pb-8 sm:p-10 sm:pb-16 lg:p-14 lg:pb-16">
         <div ref={introRef} className="max-w-xl transition-opacity duration-300">
           <p className="label-tag text-xs sm:text-sm text-white/60">{floorConcept.eyebrow}</p>
           <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
@@ -86,7 +86,7 @@ export default function ImmersiveSection() {
           </p>
         </div>
 
-        <div className="relative min-h-[320px] sm:min-h-[280px] md:min-h-[260px]">
+        <div className="relative min-h-[260px] sm:min-h-[280px] md:min-h-[260px]">
           {floorConcept.floors.map((floor, i) => (
             <div
               key={floor.level}
@@ -119,7 +119,7 @@ export default function ImmersiveSection() {
                 </p>
               )}
 
-              <ul className="mt-3.5 flex max-w-2xl flex-wrap gap-x-5 gap-y-2 sm:mt-4 sm:gap-x-6 sm:gap-y-2.5">
+              <ul className="mt-3 flex max-w-2xl flex-wrap gap-x-3.5 gap-y-1.5 sm:mt-4 sm:gap-x-6 sm:gap-y-2.5">
                 {floor.facilities.map((facility) => (
                   <li
                     key={facility}

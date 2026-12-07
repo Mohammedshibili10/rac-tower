@@ -76,7 +76,6 @@ export default function Nav({ currentPage = 'home', onNavigatePage, onNavigateHa
               ((item.href === '/about' && currentPage === 'about') ||
                 (item.href === '/floors' && currentPage === 'floors') ||
                 (item.href === '/facilities' && currentPage === 'facilities') ||
-                (item.href === '/startup' && currentPage === 'startup') ||
                 (item.href === '/gallery' && currentPage === 'gallery') ||
                 (item.href === '/contact' && currentPage === 'contact'))
             return (

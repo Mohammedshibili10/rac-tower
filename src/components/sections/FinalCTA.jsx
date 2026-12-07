@@ -231,14 +231,14 @@ export default function FinalCTA() {
 
             {/* RIGHT SIDE — ENQUIRY & BOOK A VISIT FORMS */}
             <div className="cta-form w-full min-w-0 lg:pl-6">
-              <div className="rounded-2xl border border-white/12 bg-white/2 p-8 sm:p-10">
-                <div className="mb-8 flex gap-2 border-b border-white/10 pb-5">
+              <div className="rounded-2xl border border-white/12 bg-white/2 p-5 sm:p-8 lg:p-10">
+                <div className="mb-6 flex flex-wrap gap-2 border-b border-white/10 pb-5 sm:mb-8">
                   <button
                     type="button"
                     onClick={() => switchTab('enquiry')}
                     className={`rounded-full px-5 py-2.5 text-xs font-medium tracking-wide transition-colors ${activeTab === 'enquiry'
-                        ? 'bg-white text-black'
-                        : 'border border-white/20 text-white/65 hover:text-white'
+                      ? 'bg-white text-black'
+                      : 'border border-white/20 text-white/65 hover:text-white'
                       }`}
                   >
                     {contactSection.enquiryTab}
@@ -247,8 +247,8 @@ export default function FinalCTA() {
                     type="button"
                     onClick={() => switchTab('visit')}
                     className={`rounded-full px-5 py-2.5 text-xs font-medium tracking-wide transition-colors ${activeTab === 'visit'
-                        ? 'bg-white text-black'
-                        : 'border border-white/20 text-white/65 hover:text-white'
+                      ? 'bg-white text-black'
+                      : 'border border-white/20 text-white/65 hover:text-white'
                       }`}
                   >
                     {contactSection.visitTab}
@@ -332,8 +332,8 @@ export default function FinalCTA() {
                             <label
                               key={option}
                               className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] transition-all duration-300 ${checked
-                                  ? 'border-white bg-white text-black'
-                                  : 'border-white/20 text-white/65 hover:border-white/45'
+                                ? 'border-white bg-white text-black'
+                                : 'border-white/20 text-white/65 hover:border-white/45'
                                 }`}
                             >
                               <input

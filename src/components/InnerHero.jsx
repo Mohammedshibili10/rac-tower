@@ -45,17 +45,17 @@ export default function InnerHero({
   return (
     <section
       ref={root}
-      className="relative flex min-h-[82svh] items-end overflow-hidden pt-32 pb-16 sm:pt-40 sm:pb-20 lg:pb-24"
+      className="relative flex min-h-[75svh] items-end overflow-hidden pt-28 pb-12 sm:min-h-[82svh] sm:pt-40 sm:pb-20 lg:pb-24"
     >
-      {/* Background image with 75% dark gradient & parallax */}
+      {/* Background image with subtle dark gradient & parallax */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <img
           src={bgImage}
           alt=""
-          className="ih-bg-img h-[115%] w-full object-cover object-center opacity-35"
+          className="ih-bg-img h-[115%] w-full object-cover object-center opacity-75"
         />
-        <div className="absolute inset-0 bg-linear-to-b from-black/80 via-black/70 to-black" />
-        <div className="absolute inset-0 bg-linear-to-r from-black/85 via-black/45 to-black/75" />
+        <div className="absolute inset-0 bg-linear-to-b from-black/55 via-black/35 to-black" />
+        <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/25 to-black/40" />
         <div className="grain absolute inset-0" />
       </div>
 
@@ -99,7 +99,7 @@ export default function InnerHero({
         {eyebrow && <p className="ih-fade label-tag text-white/60">{eyebrow}</p>}
 
         {/* Word-reveal headline */}
-        <h1 className="text-hero balance mt-4 max-w-5xl text-white">
+        <h1 className="text-inner-hero balance mt-4 max-w-4xl text-white">
           {title.split(' ').map((word, i) => (
             <span key={i} className="split-mask mr-[0.18em] last:mr-0">
               <span className="ih-word block">{word}</span>
@@ -108,7 +108,7 @@ export default function InnerHero({
         </h1>
 
         {subtitle && (
-          <p className="ih-fade pretty mt-7 max-w-2xl text-lg leading-relaxed text-[#a1a1aa] sm:text-xl">
+          <p className="ih-fade pretty mt-5 max-w-2xl text-base leading-relaxed text-[#a1a1aa] sm:mt-7 sm:text-lg lg:text-xl">
             {subtitle}
           </p>
         )}

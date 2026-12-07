@@ -116,7 +116,7 @@ export default function InnerLayout({
         {/* Gradient & Animated CTA Banner */}
         <section className="relative overflow-hidden border-t border-white/10 bg-black py-20 sm:py-28">
           <div className="px-5 sm:px-10 lg:px-16">
-            <div className="ip-glass-card relative overflow-hidden p-8 sm:p-12 lg:p-16">
+            <div className="ip-glass-card relative overflow-hidden p-6 sm:p-12 lg:p-16">
               {/* Animated photo + radial gradient sweep + subtle grid */}
               <div className="pointer-events-none absolute inset-0" aria-hidden="true">
                 <img
@@ -145,7 +145,7 @@ export default function InnerLayout({
                   </p>
                 </div>
 
-                <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
                   <button
                     type="button"
                     onClick={() => (onNavigatePage ? onNavigatePage('/contact') : onNavigateHash?.('#waitlist'))}

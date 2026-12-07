@@ -119,7 +119,7 @@ export default function Hero() {
 
       <div className="hero-veil pointer-events-none absolute inset-0 z-20 bg-black" />
 
-      <div className="relative z-10 w-full px-5 pb-24 sm:px-10 sm:pb-28 lg:px-16 lg:pb-36">
+      <div className="relative z-10 w-full px-5 pb-12 sm:px-10 sm:pb-24 lg:px-16 lg:pb-36">
         <div className="hero-eyebrow invisible flex items-center gap-3">
           <span className="h-px w-9 bg-white/60" aria-hidden="true" />
           <span className="label-tag text-white/75">{hero.subHeadline}</span>

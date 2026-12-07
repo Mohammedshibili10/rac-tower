@@ -191,27 +191,25 @@ export default function ContactPage({ onNavigateHash, onNavigatePage }) {
 
             {/* RIGHT: Floating-Label Enquiry & Book a Visit Forms */}
             <div className="lg:col-span-7">
-              <div className="ip-glass-card p-8 sm:p-10">
+              <div className="ip-glass-card p-5 sm:p-8 lg:p-10">
                 <div className="mb-8 flex flex-wrap gap-2 border-b border-white/10 pb-6">
                   <button
                     type="button"
                     onClick={() => setActiveDeskTab('enquiry')}
-                    className={`rounded-full px-6 py-2.5 text-xs font-medium tracking-wide transition-colors ${
-                      activeDeskTab === 'enquiry'
-                        ? 'bg-white text-black'
-                        : 'border border-white/20 text-white/65 hover:text-white'
-                    }`}
+                    className={`rounded-full px-6 py-2.5 text-xs font-medium tracking-wide transition-colors ${activeDeskTab === 'enquiry'
+                      ? 'bg-white text-black'
+                      : 'border border-white/20 text-white/65 hover:text-white'
+                      }`}
                   >
                     {contactSection.enquiryTab}
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveDeskTab('visit')}
-                    className={`rounded-full px-6 py-2.5 text-xs font-medium tracking-wide transition-colors ${
-                      activeDeskTab === 'visit'
-                        ? 'bg-white text-black'
-                        : 'border border-white/20 text-white/65 hover:text-white'
-                    }`}
+                    className={`rounded-full px-6 py-2.5 text-xs font-medium tracking-wide transition-colors ${activeDeskTab === 'visit'
+                      ? 'bg-white text-black'
+                      : 'border border-white/20 text-white/65 hover:text-white'
+                      }`}
                   >
                     {contactSection.visitTab}
                   </button>
@@ -293,11 +291,10 @@ export default function ContactPage({ onNavigateHash, onNavigatePage }) {
                             return (
                               <label
                                 key={option}
-                                className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] transition-all duration-300 ${
-                                  checked
-                                    ? 'border-white bg-white text-black'
-                                    : 'border-white/20 text-white/65 hover:border-white/45'
-                                }`}
+                                className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] transition-all duration-300 ${checked
+                                  ? 'border-white bg-white text-black'
+                                  : 'border-white/20 text-white/65 hover:border-white/45'
+                                  }`}
                               >
                                 <input
                                   type="radio"
