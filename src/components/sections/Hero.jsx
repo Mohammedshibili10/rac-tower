@@ -56,14 +56,6 @@ export default function Hero() {
         1.15,
       )
 
-    // Slow, endless Ken Burns drift on the plate, independent of the entrance
-    gsap.to('.hero-plate img', {
-      scale: 1.14,
-      duration: 22,
-      ease: 'none',
-      repeat: -1,
-      yoyo: true,
-    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -89,11 +81,16 @@ export default function Hero() {
       className="relative flex h-svh min-h-[640px] items-end overflow-hidden bg-black invisible"
     >
       <div ref={plateRef} className="hero-plate absolute inset-0 invisible">
-        <img
-          src="/assets/tower-night.jpg"
-          alt="RAC Tower at night, its floors lit beneath the illuminated RAC sign"
-          fetchPriority="high"
-          className="h-full w-full object-cover object-[center_56%]"
+        <video
+          src="/assets/hero-video.mp4"
+          poster="/assets/tower-night.jpg"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-linear-to-t from-black via-black/35 to-black/55" />
         <div className="absolute inset-0 bg-linear-to-r from-black/70 via-black/10 to-black/40" />
