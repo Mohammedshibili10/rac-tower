@@ -110,8 +110,10 @@ export default function ContactPage({ onNavigateHash, onNavigatePage }) {
       ctaBody="Located in Calicut, Kerala — schedule a personal walkthrough with our team."
       ctaPrimaryLabel="Explore Floors"
       ctaSecondaryLabel="View Facilities"
+      onPrimaryClick={() => onNavigatePage?.('/floors')}
+      onSecondaryClick={() => onNavigatePage?.('/facilities')}
       onNavigateHash={onNavigateHash}
-      onNavigatePage={(p) => onNavigatePage?.(p === '/contact' ? '/floors' : '/facilities')}
+      onNavigatePage={onNavigatePage}
     >
       <InnerHero
         breadcrumb="Contact"

@@ -43,6 +43,8 @@ export default function InnerLayout({
   ctaBody = "Explore workspaces, studios, event halls or our startup program in Calicut.",
   ctaPrimaryLabel = 'Enquire Now',
   ctaSecondaryLabel = 'Book a Visit',
+  onPrimaryClick,
+  onSecondaryClick,
   onNavigateHash,
   onNavigatePage,
 }) {
@@ -148,7 +150,13 @@ export default function InnerLayout({
                 <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
                   <button
                     type="button"
-                    onClick={() => (onNavigatePage ? onNavigatePage('/contact') : onNavigateHash?.('#waitlist'))}
+                    onClick={() =>
+                      onPrimaryClick
+                        ? onPrimaryClick()
+                        : onNavigatePage
+                          ? onNavigatePage('/contact')
+                          : onNavigateHash?.('#waitlist')
+                    }
                     className="ip-btn-primary"
                   >
                     {ctaPrimaryLabel}
@@ -156,7 +164,13 @@ export default function InnerLayout({
                   </button>
                   <button
                     type="button"
-                    onClick={() => (onNavigateHash ? onNavigateHash('#waitlist') : onNavigatePage?.('/contact'))}
+                    onClick={() =>
+                      onSecondaryClick
+                        ? onSecondaryClick()
+                        : onNavigateHash
+                          ? onNavigateHash('#waitlist')
+                          : onNavigatePage?.('/contact')
+                    }
                     className="ip-btn-outline"
                   >
                     {ctaSecondaryLabel}
