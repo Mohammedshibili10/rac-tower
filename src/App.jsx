@@ -8,7 +8,6 @@ import Features from './components/sections/Features'
 import ImmersiveSection from './components/sections/ImmersiveSection'
 import Gallery from './components/sections/Gallery'
 import Statement from './components/sections/Statement'
-import FindUs from './components/sections/FindUs'
 import FinalCTA from './components/sections/FinalCTA'
 import AboutPage from './pages/AboutPage'
 import FloorsPage from './pages/FloorsPage'
@@ -110,7 +109,6 @@ export default function App() {
             <ImmersiveSection />
             <Gallery />
             <Statement />
-            <FindUs />
             <FinalCTA />
           </>
         )}
