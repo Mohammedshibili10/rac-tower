@@ -44,14 +44,15 @@ function RotatingTower({ progressRef, mobile }) {
  * backdrop. Fills whatever ancestor positions it (see ImmersiveSection.jsx,
  * which sizes and pins the container this sits inside).
  */
-export default function Experience({ progressRef }) {
+export default function Experience({ progressRef, active = true }) {
   const fogRef = useRef(null)
   const mobile = useIsMobile()
   const reduced = useRef(prefersReducedMotion()).current
 
   return (
     <Canvas
-      dpr={mobile ? [1, 1.5] : [1, 2]}
+      frameloop={active ? 'always' : 'never'}
+      dpr={[1, 1.5]}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
       camera={{ fov: 48, near: 0.1, far: 220, position: WAYPOINTS[0].pos }}
       className="absolute inset-0"

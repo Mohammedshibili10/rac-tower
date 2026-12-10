@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/sections/Hero'
 import Introduction from './components/sections/Introduction'
@@ -9,13 +9,14 @@ import ImmersiveSection from './components/sections/ImmersiveSection'
 import Gallery from './components/sections/Gallery'
 import Statement from './components/sections/Statement'
 import FinalCTA from './components/sections/FinalCTA'
-import AboutPage from './pages/AboutPage'
-import FloorsPage from './pages/FloorsPage'
-import FacilitiesPage from './pages/FacilitiesPage'
-import GalleryPage from './pages/GalleryPage'
-import ContactPage from './pages/ContactPage'
 import { initSmoothScroll, scrollToHash } from './lib/smoothScroll'
 import { ui } from './data/content'
+
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const FloorsPage = lazy(() => import('./pages/FloorsPage'))
+const FacilitiesPage = lazy(() => import('./pages/FacilitiesPage'))
+const GalleryPage = lazy(() => import('./pages/GalleryPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
 
 function getPageFromPath() {
   if (typeof window === 'undefined') return 'home'
@@ -89,16 +90,20 @@ export default function App() {
       />
 
       <main>
-        {page === 'about' ? (
-          <AboutPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
-        ) : page === 'floors' ? (
-          <FloorsPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
-        ) : page === 'facilities' ? (
-          <FacilitiesPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
-        ) : page === 'gallery' ? (
-          <GalleryPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
-        ) : page === 'contact' ? (
-          <ContactPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
+        {page !== 'home' ? (
+          <Suspense fallback={<div className="min-h-svh bg-black" />}>
+            {page === 'about' ? (
+              <AboutPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
+            ) : page === 'floors' ? (
+              <FloorsPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
+            ) : page === 'facilities' ? (
+              <FacilitiesPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
+            ) : page === 'gallery' ? (
+              <GalleryPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
+            ) : (
+              <ContactPage onNavigateHash={navigateToHash} onNavigatePage={navigateToPage} />
+            )}
+          </Suspense>
         ) : (
           <>
             <Hero />

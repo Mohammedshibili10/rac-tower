@@ -1,8 +1,9 @@
-import { useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Experience from '../../three/Experience'
 import { useGsapContext } from '../../lib/useGsap'
 import { floorConcept, ui } from '../../data/content'
+
+const Experience = lazy(() => import('../../three/Experience'))
 
 /**
  * 3D Immersive Floor-Wise Concept.
@@ -19,6 +20,45 @@ export default function ImmersiveSection() {
   const hudRefs = useRef([])
   const introRef = useRef(null)
   const finalRef = useRef(null)
+  const [shouldLoad3D, setShouldLoad3D] = useState(false)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const el = sectionRef.current
+    // Preload 3D Experience chunk & mount WebGL scene as soon as main thread is idle
+    // so the tower is already ready before the user scrolls to #floors.
+    let idleId
+    let timerId
+    const preload = () => setShouldLoad3D(true)
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      idleId = window.requestIdleCallback(preload, { timeout: 600 })
+    } else {
+      timerId = setTimeout(preload, 300)
+    }
+
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setShouldLoad3D(true)
+      setInView(true)
+      return () => {
+        if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
+        if (timerId) clearTimeout(timerId)
+      }
+    }
+
+    const activeObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setShouldLoad3D(true)
+        setInView(entry.isIntersecting)
+      },
+      { rootMargin: '600px 0px' },
+    )
+    activeObserver.observe(el)
+    return () => {
+      if (idleId && 'cancelIdleCallback' in window) window.cancelIdleCallback(idleId)
+      if (timerId) clearTimeout(timerId)
+      activeObserver.disconnect()
+    }
+  }, [])
 
   // 9 floor display windows from Ground Floor (Level 00) to Rooftop (Level 09)
   const windows = [
@@ -73,7 +113,11 @@ export default function ImmersiveSection() {
       className="relative h-svh overflow-hidden bg-black"
       aria-label={floorConcept.title}
     >
-      <Experience progressRef={progressRef} />
+      {shouldLoad3D && (
+        <Suspense fallback={null}>
+          <Experience progressRef={progressRef} active={inView} />
+        </Suspense>
+      )}
 
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-4 pb-8 sm:p-10 sm:pb-16 lg:p-14 lg:pb-16">
         <div ref={introRef} className="max-w-xl transition-opacity duration-300">
