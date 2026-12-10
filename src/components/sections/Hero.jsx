@@ -64,11 +64,15 @@ export default function Hero() {
   useEffect(() => {
     if (reduced || typeof window === 'undefined') return
     if (!window.matchMedia('(pointer: fine)').matches) return
+    const plateX = gsap.quickTo(plateRef.current, 'x', { duration: 1.1, ease: 'power2.out' })
+    const plateY = gsap.quickTo(plateRef.current, 'y', { duration: 1.1, ease: 'power2.out' })
+    const wordsX = gsap.quickTo(wordsRef.current, 'x', { duration: 1.1, ease: 'power2.out' })
     const onMove = (e) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 2
       const y = (e.clientY / window.innerHeight - 0.5) * 2
-      gsap.to(plateRef.current, { x: x * -14, y: y * -8, duration: 1.2, ease: 'power2.out' })
-      gsap.to(wordsRef.current, { x: x * 6, duration: 1.2, ease: 'power2.out' })
+      plateX(x * -14)
+      plateY(y * -8)
+      wordsX(x * 6)
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
@@ -88,7 +92,7 @@ export default function Hero() {
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           aria-hidden="true"
           className="h-full w-full object-cover object-center"
         />
