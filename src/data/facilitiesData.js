@@ -120,13 +120,13 @@ export const facilitiesData = {
       included: 'Gym, relaxation pods, gaming, Richersip Cafe & rooftop dining',
       tabImages: [
         '/images/recharge-gym.jpg',
-        '/images/recharge-cafe.jpg',
-        '/images/recharge-gaming.jpg',
+        '/images/recharge-relaxation-pods.jpg',
+        '/images/recharge-recreation.jpg',
         '/images/recharge-gaming.jpg',
         '/images/recharge-cafe.jpg',
         '/images/recharge-restaurant.jpg',
-        '/images/work-discussion.jpg',
-        '/images/recharge-restaurant.jpg',
+        '/images/work-meeting.jpg',
+        '/images/recharge-hospitality.jpg',
       ],
       items: [
         { term: 'Gym', detail: 'Training before, during or after work.' },

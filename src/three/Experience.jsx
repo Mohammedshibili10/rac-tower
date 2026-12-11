@@ -44,18 +44,18 @@ function RotatingTower({ progressRef, mobile }) {
  * backdrop. Fills whatever ancestor positions it (see ImmersiveSection.jsx,
  * which sizes and pins the container this sits inside).
  */
-export default function Experience({ progressRef, active = true }) {
+export default function Experience({ progressRef }) {
   const fogRef = useRef(null)
   const mobile = useIsMobile()
   const reduced = useRef(prefersReducedMotion()).current
 
   return (
     <Canvas
-      frameloop={active ? 'always' : 'never'}
       dpr={[1, 1.5]}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
       camera={{ fov: 48, near: 0.1, far: 220, position: WAYPOINTS[0].pos }}
-      className="absolute inset-0"
+      style={{ background: '#000000' }}
+      className="absolute inset-0 bg-black"
     >
       <color attach="background" args={['#000000']} />
       <fogExp2 ref={fogRef} attach="fog" args={['#000000', WAYPOINTS[0].fog]} />
@@ -70,7 +70,7 @@ export default function Experience({ progressRef, active = true }) {
       <CameraRig progressRef={progressRef} fogRef={fogRef} />
 
       {!reduced && !mobile && (
-        <EffectComposer enableNormalPass={false}>
+        <EffectComposer multisampling={0} enableNormalPass={false}>
           <Bloom intensity={0.6} luminanceThreshold={0.22} luminanceSmoothing={0.3} mipmapBlur />
           <Vignette eskil={false} offset={0.2} darkness={0.85} />
         </EffectComposer>

@@ -7,18 +7,18 @@ import { FacilityIcon, TERM_ICON } from '../../lib/facilityIcons'
 const ITEM_IMAGES = {
   // 01. Work Space
   '300+ Workstations': '/images/work-open-plan.jpg',
-  'Private Offices': '/images/work-offices.jpg',
+  'Private Offices': '/images/work-meeting.jpg',
   'Executive Workspaces': '/images/work-boardroom.jpg',
   'Meeting Rooms': '/images/work-discussion.jpg',
-  'Conference Rooms': '/images/work-boardroom.jpg',
-  'Discussion Areas': '/images/work-coworking.webp',
+  'Conference Rooms': '/images/host-roundtable.jpg',
+  'Discussion Areas': '/images/work-offices.jpg',
 
   // 02. Create
   'Podcast Studios': '/images/create-podcast.jpg',
   'Video Production Facilities': '/images/create-video.jpg',
   'Interview Spaces': '/images/create-studio.jpg',
   'Branding & Creative Facilities': '/images/create-branding-studio.webp',
-  'Technology-Focused Workspaces': '/images/create-tech-lab.webp',
+  'Technology-Focused Workspaces': '/images/create-tech-lab.jpg',
 
   // 03. Meet & Host
   '100-Seater Convention Hall': '/images/host-convention.jpg',
@@ -31,13 +31,13 @@ const ITEM_IMAGES = {
 
   // 04. Recharge & Connect
   Gym: '/images/recharge-gym.jpg',
-  'Relaxation Pods': '/images/why-floors.jpg',
-  'Recreational Areas': '/images/recharge-gaming.jpg',
+  'Relaxation Pods': '/images/recharge-relaxation-pods.jpg',
+  'Recreational Areas': '/images/recharge-recreation.jpg',
   'Gaming Zones': '/images/recharge-gaming.jpg',
   'Richersip Cafe': '/images/recharge-cafe.jpg',
   'Rooftop Restaurant': '/images/recharge-restaurant.jpg',
   'Informal Meeting Environments': '/images/work-discussion.jpg',
-  'Hospitality Spaces': '/images/recharge-restaurant.jpg',
+  'Hospitality Spaces': '/images/recharge-hospitality.jpg',
 }
 
 /**
@@ -114,8 +114,8 @@ export default function Features() {
                   onClick={() => setSelected(g.id)}
                   aria-pressed={isSelected}
                   className={`flex items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-medium tracking-wide transition-all duration-300 sm:text-sm ${isSelected
-                      ? 'bg-white text-black'
-                      : 'border border-white/15 bg-white/[0.02] text-white/65 hover:border-white/35 hover:text-white'
+                    ? 'bg-white text-black'
+                    : 'border border-white/15 bg-white/[0.02] text-white/65 hover:border-white/35 hover:text-white'
                     }`}
                 >
                   <span className={`font-mono text-[11px] ${isSelected ? 'text-black/60' : 'text-white/40'}`}>
@@ -130,8 +130,8 @@ export default function Features() {
               onClick={() => setSelected('all')}
               aria-pressed={selected === 'all'}
               className={`rounded-full px-5 py-2.5 text-xs font-medium tracking-wide transition-all duration-300 sm:text-sm ${selected === 'all'
-                  ? 'bg-white text-black'
-                  : 'border border-white/15 bg-white/[0.02] text-white/65 hover:border-white/35 hover:text-white'
+                ? 'bg-white text-black'
+                : 'border border-white/15 bg-white/[0.02] text-white/65 hover:border-white/35 hover:text-white'
                 }`}
             >
               All

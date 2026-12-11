@@ -6,7 +6,7 @@ import { whyDifferent } from '../../data/content'
 const PILLAR_IMAGES = [
   { src: '/images/work-open-plan.jpg', alt: 'Professionally managed workspace floor' },
   { src: '/images/create-video.jpg', alt: 'Studios, labs, and multi-purpose spaces' },
-  { src: '/images/work-coworking.webp', alt: 'Open workspace welcoming businesses beyond RAC' },
+  { src: '/images/work-coworking.jpg', alt: 'Open workspace welcoming businesses beyond RAC' },
   { src: '/images/startup-founders.jpg', alt: 'Founders in the RAC Startup Program' },
   { src: '/images/work-boardroom.jpg', alt: 'Executive operating base at RAC Tower' },
 ]
@@ -76,23 +76,20 @@ export default function WhyDifferent() {
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}
-                  className={`diff-reveal group flex w-full items-start gap-5 py-7 text-left transition-all duration-300 sm:gap-7 sm:py-8 ${
-                    isActive ? 'opacity-100' : 'opacity-55 hover:opacity-85'
-                  }`}
+                  className={`diff-reveal group flex w-full items-start gap-5 py-7 text-left transition-all duration-300 sm:gap-7 sm:py-8 ${isActive ? 'opacity-100' : 'opacity-55 hover:opacity-85'
+                    }`}
                 >
                   <span
-                    className={`mt-1.5 font-mono text-xs transition-colors duration-300 ${
-                      isActive ? 'text-white' : 'text-white/40'
-                    }`}
+                    className={`mt-1.5 font-mono text-xs transition-colors duration-300 ${isActive ? 'text-white' : 'text-white/40'
+                      }`}
                   >
                     {String(i + 1).padStart(2, '0')}
                   </span>
 
                   <div className="flex-1">
                     <h3
-                      className={`font-display text-2xl font-semibold tracking-tight transition-transform duration-300 sm:text-3xl ${
-                        isActive ? 'translate-x-1.5 text-white' : 'text-white/85 group-hover:translate-x-1'
-                      }`}
+                      className={`font-display text-2xl font-semibold tracking-tight transition-transform duration-300 sm:text-3xl ${isActive ? 'translate-x-1.5 text-white' : 'text-white/85 group-hover:translate-x-1'
+                        }`}
                     >
                       {item.term}
                     </h3>
@@ -103,9 +100,8 @@ export default function WhyDifferent() {
 
                   <span
                     aria-hidden="true"
-                    className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${
-                      isActive ? 'scale-100 bg-white' : 'scale-75 bg-white/20'
-                    }`}
+                    className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-all duration-300 ${isActive ? 'scale-100 bg-white' : 'scale-75 bg-white/20'
+                      }`}
                   />
                 </button>
               )
