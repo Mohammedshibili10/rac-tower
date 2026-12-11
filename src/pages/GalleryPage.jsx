@@ -105,7 +105,7 @@ export default function GalleryPage({ onNavigateHash, onNavigatePage }) {
                 </div>
                 <div className="gal-col-b space-y-4 pt-10">
                   <img
-                    src="/images/work-coworking.webp"
+                    src="/images/work-coworking.jpg"
                     alt="Workstations"
                     loading="lazy"
                     className="aspect-square w-full border border-white/12 object-cover"

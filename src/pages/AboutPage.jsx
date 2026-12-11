@@ -2,7 +2,7 @@ import { useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGsapContext } from '../lib/useGsap'
-import { aboutPage, whyDifferent, positioning } from '../data/content'
+import { aboutPage, whyDifferent, positioning, startupTeaser } from '../data/content'
 import InnerLayout from '../components/InnerLayout'
 import InnerHero from '../components/InnerHero'
 import CountUp from '../components/CountUp'
@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger)
 const DIFF_IMAGES = [
   '/images/work-open-plan.jpg',
   '/images/create-video.jpg',
-  '/images/work-coworking.webp',
+  '/images/work-coworking.jpg',
   '/images/startup-founders.jpg',
   '/images/work-boardroom.jpg',
 ]
@@ -22,7 +22,7 @@ const POS_IMAGES = [
   '/images/work-open-plan.jpg',
   '/images/recharge-restaurant.jpg',
   '/images/startup-founders.jpg',
-  '/images/work-coworking.webp',
+  '/images/work-coworking.jpg',
   '/images/work-offices.jpg',
   '/images/work-boardroom.jpg',
 ]
@@ -32,7 +32,7 @@ const CALICUT_IMAGES = [
   '/images/work-discussion.jpg',
   '/images/work-offices.jpg',
   '/images/host-convention.jpg',
-  '/images/create-tech-lab.webp',
+  '/images/create-tech-lab.jpg',
   '/images/why-floors.jpg',
 ]
 
@@ -348,8 +348,70 @@ export default function AboutPage({ onNavigateHash, onNavigatePage }) {
           </div>
         </section>
 
+        {/* STARTUP PROGRAM TEASER (Above Location Advantage) */}
+        <section className="relative overflow-hidden border-t border-white/10 bg-[#0a0a0a] py-20 sm:py-28">
+          <div className="px-5 sm:px-10 lg:px-16">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+              <div className="lg:col-span-6">
+                <div className="flex items-center gap-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-white/80" aria-hidden="true" />
+                  <p className="label-tag text-white/60">{startupTeaser.eyebrow}</p>
+                </div>
+
+                <h2 className="text-xxl balance mt-5 text-white">{startupTeaser.title}</h2>
+                <p className="pretty mt-5 max-w-xl text-base leading-relaxed text-[#a1a1aa] sm:text-lg">
+                  {startupTeaser.body}
+                </p>
+
+                <div className="mt-8">
+                  <a
+                    href="https://portal.racstartup.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ip-btn-primary w-full sm:w-auto"
+                  >
+                    {startupTeaser.cta}
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-3.5 w-3.5">
+                      <path
+                        d="M1 8h13m0 0-4.5-4.5M14 8l-4.5 4.5"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6">
+                <a
+                  href="https://portal.racstartup.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block overflow-hidden rounded-2xl border border-white/15 bg-black"
+                >
+                  <img
+                    src="/images/startup-founders.jpg"
+                    alt="Founders collaborating in the RAC Startup Program"
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover opacity-85 transition-transform duration-700 ease-out group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/15 to-transparent" />
+                  <div className="absolute inset-x-5 bottom-4 flex items-center justify-between">
+                    <span className="label-tag text-white/85">RAC Startup Portal</span>
+                    <span className="font-mono text-xs text-white/70 transition-transform duration-300 group-hover:translate-x-1">
+                      portal.racstartup.com →
+                    </span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* 6. ACCORDION WITH CROSSFADING IMAGE — WHY CALICUT? (#11) */}
-        <section className="border-t border-white/10 bg-[#0a0a0a] py-24 sm:py-32">
+        <section className="border-t border-white/10 bg-black py-24 sm:py-32">
           <div className="px-5 sm:px-10 lg:px-16">
             <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-6">
@@ -379,9 +441,8 @@ export default function AboutPage({ onNavigateHash, onNavigatePage }) {
                               {String(i + 1).padStart(2, '0')}
                             </span>
                             <span
-                              className={`font-display text-lg font-medium transition-colors duration-300 sm:text-xl ${
-                                isOpen ? 'text-white' : 'text-white/65 hover:text-white'
-                              }`}
+                              className={`font-display text-lg font-medium transition-colors duration-300 sm:text-xl ${isOpen ? 'text-white' : 'text-white/65 hover:text-white'
+                                }`}
                             >
                               {item.term}
                             </span>
@@ -391,9 +452,8 @@ export default function AboutPage({ onNavigateHash, onNavigatePage }) {
                           </span>
                         </button>
                         <div
-                          className={`grid transition-all duration-300 ease-out ${
-                            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                          }`}
+                          className={`grid transition-all duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                            }`}
                         >
                           <div className="overflow-hidden">
                             <p className="pretty pt-3 pl-9 text-sm leading-relaxed text-[#a1a1aa] sm:text-base">

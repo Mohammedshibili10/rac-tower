@@ -172,7 +172,7 @@ export const gallery = {
     {
       label: 'Office and Workstations',
       caption: 'Desks and offices for individuals, teams and leadership.',
-      src: '/images/work-coworking.webp',
+      src: '/images/work-coworking.jpg',
       alt: 'Open-plan workstations and private offices',
     },
     {
@@ -781,7 +781,7 @@ export const floorsPage = {
       title: 'Co-working and Collaboration',
       description:
         'Flexible workspace for startups, freelancers and business teams, with room for both focused work and working together. Across the two floors: 160+ flexible workstations and capacity for 320+ seats.',
-      image: '/images/work-coworking.webp',
+      image: '/images/work-coworking.jpg',
       alt: 'Co-working and collaboration workstations across Floors 01 and 02',
       facilities: [
         'Flexible workstations',
@@ -841,7 +841,7 @@ export const floorsPage = {
       title: 'Software and Hardware Innovation Labs',
       description:
         'Technical workspace for software, engineering and technology projects, including a high-spec lab for AI development and an innovation lab for testing new ideas.',
-      image: '/images/create-tech-lab.webp',
+      image: '/images/create-tech-lab.jpg',
       alt: 'Software and hardware innovation labs on Floor 06',
       facilities: [
         'IT workspace',
